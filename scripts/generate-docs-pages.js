@@ -17,10 +17,16 @@ function findPages(dir, pages = []) {
   return pages;
 }
 
+// Dates déjà générées (manifeste versionné) : sert de repli quand il n'y a pas d'historique git (build Upsun)
+let previousDates = {};
+try {
+  previousDates = Object.fromEntries(JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf8")).map((p) => [p.route, p.updated]));
+} catch {}
+
 // Date du dernier commit touchant ces fichiers (AAAA-MM-JJ), ou null hors historique git
 function lastCommitDate(files) {
   try {
-    const date = execFileSync("git", ["log", "-1", "--format=%cs", "--", ...files], { cwd: ROOT, encoding: "utf8" }).trim();
+    const date = execFileSync("git", ["log", "-1", "--format=%cs", "--", ...files], { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
     return date || null;
   } catch {
     return null;
@@ -34,7 +40,7 @@ const pages = findPages(DOCS_DIR).map((dir) => {
   const pattern = "^" + route.replace(/\[[^\]]+\]/g, "[^/]+") + "$";
   // Fichiers de la page uniquement (le dossier contient aussi les sous-pages)
   const files = fs.readdirSync(dir).filter((f) => fs.statSync(path.join(dir, f)).isFile()).map((f) => `${relDir}/${f}`);
-  return { route, pattern, updated: lastCommitDate(files) };
+  return { route, pattern, updated: lastCommitDate(files) || previousDates[route] || null };
 });
 
 // Pages statiques avant les pages dynamiques

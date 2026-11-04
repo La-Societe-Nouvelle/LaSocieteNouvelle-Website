@@ -43,5 +43,4 @@ yarn-error.log*
 # index de recherche Pagefind (généré au build)
 /public/pagefind/
 
-# Généré par scripts/generate-docs-pages.js
-/lib/docsPages.json
+# lib/docsPages.json est versionné : repli des dates « Mis à jour le » sur Upsun (pas d'historique git au build)

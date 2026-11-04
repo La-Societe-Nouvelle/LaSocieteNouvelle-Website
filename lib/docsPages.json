@@ -1,0 +1,207 @@
+[
+  {
+    "route": "/docs/donnees-par-defaut/methodologie",
+    "pattern": "^/docs/donnees-par-defaut/methodologie$",
+    "updated": "2026-10-30"
+  },
+  {
+    "route": "/docs/donnees-par-defaut",
+    "pattern": "^/docs/donnees-par-defaut$",
+    "updated": "2026-10-30"
+  },
+  {
+    "route": "/docs/donnees-statistiques/methodologie",
+    "pattern": "^/docs/donnees-statistiques/methodologie$",
+    "updated": "2026-10-30"
+  },
+  {
+    "route": "/docs/donnees-statistiques",
+    "pattern": "^/docs/donnees-statistiques$",
+    "updated": "2026-10-30"
+  },
+  {
+    "route": "/docs/donnees-statistiques/sources",
+    "pattern": "^/docs/donnees-statistiques/sources$",
+    "updated": "2026-10-30"
+  },
+  {
+    "route": "/docs/empreinte-societale/application-flux-comptables",
+    "pattern": "^/docs/empreinte-societale/application-flux-comptables$",
+    "updated": "2026-10-30"
+  },
+  {
+    "route": "/docs/empreinte-societale/indicateurs",
+    "pattern": "^/docs/empreinte-societale/indicateurs$",
+    "updated": "2026-10-30"
+  },
+  {
+    "route": "/docs/empreinte-societale/methodologie",
+    "pattern": "^/docs/empreinte-societale/methodologie$",
+    "updated": "2026-10-30"
+  },
+  {
+    "route": "/docs/empreinte-societale",
+    "pattern": "^/docs/empreinte-societale$",
+    "updated": "2026-10-30"
+  },
+  {
+    "route": "/docs/metriz-webapp/achats",
+    "pattern": "^/docs/metriz-webapp/achats$",
+    "updated": "2026-10-30"
+  },
+  {
+    "route": "/docs/metriz-webapp/aide-et-support",
+    "pattern": "^/docs/metriz-webapp/aide-et-support$",
+    "updated": "2026-10-30"
+  },
+  {
+    "route": "/docs/metriz-webapp/analyse-rapide",
+    "pattern": "^/docs/metriz-webapp/analyse-rapide$",
+    "updated": "2026-10-30"
+  },
+  {
+    "route": "/docs/metriz-webapp/analyser-et-restituer-les-resultats",
+    "pattern": "^/docs/metriz-webapp/analyser-et-restituer-les-resultats$",
+    "updated": "2026-10-30"
+  },
+  {
+    "route": "/docs/metriz-webapp/connecteurs",
+    "pattern": "^/docs/metriz-webapp/connecteurs$",
+    "updated": "2026-10-30"
+  },
+  {
+    "route": "/docs/metriz-webapp/consulter-les-resultats",
+    "pattern": "^/docs/metriz-webapp/consulter-les-resultats$",
+    "updated": "2026-10-30"
+  },
+  {
+    "route": "/docs/metriz-webapp/creer-un-compte",
+    "pattern": "^/docs/metriz-webapp/creer-un-compte$",
+    "updated": "2026-10-30"
+  },
+  {
+    "route": "/docs/metriz-webapp/creer-unite-legale",
+    "pattern": "^/docs/metriz-webapp/creer-unite-legale$",
+    "updated": "2026-10-30"
+  },
+  {
+    "route": "/docs/metriz-webapp/declarations",
+    "pattern": "^/docs/metriz-webapp/declarations$",
+    "updated": "2026-10-30"
+  },
+  {
+    "route": "/docs/metriz-webapp/declarer-impacts-directs",
+    "pattern": "^/docs/metriz-webapp/declarer-impacts-directs$",
+    "updated": "2026-10-30"
+  },
+  {
+    "route": "/docs/metriz-webapp/etapes-de-calcul",
+    "pattern": "^/docs/metriz-webapp/etapes-de-calcul$",
+    "updated": "2026-10-30"
+  },
+  {
+    "route": "/docs/metriz-webapp/immobilisations",
+    "pattern": "^/docs/metriz-webapp/immobilisations$",
+    "updated": "2026-10-30"
+  },
+  {
+    "route": "/docs/metriz-webapp/importer-le-fec",
+    "pattern": "^/docs/metriz-webapp/importer-le-fec$",
+    "updated": "2026-10-30"
+  },
+  {
+    "route": "/docs/metriz-webapp/informations-necessaires",
+    "pattern": "^/docs/metriz-webapp/informations-necessaires$",
+    "updated": "2026-10-30"
+  },
+  {
+    "route": "/docs/metriz-webapp/lecture-dsn",
+    "pattern": "^/docs/metriz-webapp/lecture-dsn$",
+    "updated": "2026-10-30"
+  },
+  {
+    "route": "/docs/metriz-webapp/lecture-fec",
+    "pattern": "^/docs/metriz-webapp/lecture-fec$",
+    "updated": "2026-10-30"
+  },
+  {
+    "route": "/docs/metriz-webapp/liste-carburants",
+    "pattern": "^/docs/metriz-webapp/liste-carburants$",
+    "updated": "2026-10-30"
+  },
+  {
+    "route": "/docs/metriz-webapp/liste-combustibles",
+    "pattern": "^/docs/metriz-webapp/liste-combustibles$",
+    "updated": "2026-10-30"
+  },
+  {
+    "route": "/docs/metriz-webapp/liste-installations-refrigeration",
+    "pattern": "^/docs/metriz-webapp/liste-installations-refrigeration$",
+    "updated": "2026-10-30"
+  },
+  {
+    "route": "/docs/metriz-webapp/livrables",
+    "pattern": "^/docs/metriz-webapp/livrables$",
+    "updated": "2026-10-30"
+  },
+  {
+    "route": "/docs/metriz-webapp/module-vs",
+    "pattern": "^/docs/metriz-webapp/module-vs$",
+    "updated": "2026-10-30"
+  },
+  {
+    "route": "/docs/metriz-webapp",
+    "pattern": "^/docs/metriz-webapp$",
+    "updated": "2026-10-30"
+  },
+  {
+    "route": "/docs/metriz-webapp/publication",
+    "pattern": "^/docs/metriz-webapp/publication$",
+    "updated": "2026-10-30"
+  },
+  {
+    "route": "/docs/metriz-webapp/tutoriel",
+    "pattern": "^/docs/metriz-webapp/tutoriel$",
+    "updated": "2026-10-30"
+  },
+  {
+    "route": "/docs/metriz-webapp/utilisation-ia",
+    "pattern": "^/docs/metriz-webapp/utilisation-ia$",
+    "updated": "2026-10-30"
+  },
+  {
+    "route": "/docs",
+    "pattern": "^/docs$",
+    "updated": "2026-10-30"
+  },
+  {
+    "route": "/docs/donnees-par-defaut/methodologie/[key]",
+    "pattern": "^/docs/donnees-par-defaut/methodologie/[^/]+$",
+    "updated": "2026-10-30"
+  },
+  {
+    "route": "/docs/donnees-statistiques/jeux-de-donnees/[datasetId]",
+    "pattern": "^/docs/donnees-statistiques/jeux-de-donnees/[^/]+$",
+    "updated": "2026-10-30"
+  },
+  {
+    "route": "/docs/donnees-statistiques/sources/[indicateur]",
+    "pattern": "^/docs/donnees-statistiques/sources/[^/]+$",
+    "updated": "2026-10-30"
+  },
+  {
+    "route": "/docs/empreinte-societale/indicateurs/[key]",
+    "pattern": "^/docs/empreinte-societale/indicateurs/[^/]+$",
+    "updated": "2026-10-30"
+  },
+  {
+    "route": "/docs/metriz-webapp/connecteurs/[integration]",
+    "pattern": "^/docs/metriz-webapp/connecteurs/[^/]+$",
+    "updated": "2026-10-30"
+  },
+  {
+    "route": "/docs/metriz-webapp/declarations/[indicateur]",
+    "pattern": "^/docs/metriz-webapp/declarations/[^/]+$",
+    "updated": "2026-10-30"
+  }
+]
