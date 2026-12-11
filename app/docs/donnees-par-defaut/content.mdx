@@ -1,17 +1,68 @@
-## Présentation
+## Données par défaut
 
-Les données par défaut correspondent aux données proposées lorsque l'empreinte sociétale d'une entreprise n'est pas publiée. Elles visent à fournir une estimation des impacts indirects d'une dépense en s'appuyant sur les caractéristiques connues de l'entreprise sollicitée.
+### Objet
 
-### Démarche
+Les données par défaut sont des estimations de l'Empreinte Sociétale d'une unité légale, établies lorsque celle-ci n'a pas publié sa propre empreinte. Elles permettent notamment d'estimer les impacts indirects associés à une dépense auprès d'un fournisseur, à partir des caractéristiques connues de ce fournisseur : activité principale, tranche d'effectifs, statut, etc.
 
-Les données par défaut associées aux unités légales s'appuient sur des moyennes sectorielles (empreintes macroéconomiques) et sur des observations microéconomiques.
+Elles sont produites par La Société Nouvelle et diffusées par le répertoire SINESE, pour les douze indicateurs de l'[Empreinte Sociétale](/docs/empreinte-societale).
 
-Les moyennes sectorielles sont issues de nos travaux de modélisation éco-environnementale.
+### Champ
 
-Les incertitudes dépendent de la granularité des données macroéconomiques et de la qualité et quantité des retours microéconomiques obtenus.
+| Rubrique | Contenu |
+| --- | --- |
+| **Unités statistiques** | Unités légales françaises inscrites au répertoire SIRENE |
+| **Nomenclature** | Sous-classes de la NAF rév. 2 (code APE) |
+| **Indicateurs** | Les douze indicateurs de l'Empreinte Sociétale |
+| **Période** | 2010-2025 |
+| **Unité** | Unité par défaut de l'indicateur, par euro de production (euros courants de l'année) |
+| **Incertitude** | Incertitude associée à chaque valeur, en % (intervalle de confiance à 95 %) |
 
-Les données sont régulièrement mises à jour.
+Pour la plupart des indicateurs, la valeur par défaut dépend uniquement de l'activité principale de l'unité légale (code APE). Pour quatre indicateurs, elle dépend en outre d'une caractéristique de l'unité légale issue du répertoire SIRENE :
 
-### Méthodologie 
+| Indicateur | Caractéristique complémentaire |
+| --- | --- |
+| ART – Contribution aux métiers d'art et aux savoir-faire | Caractère artisanal de l'activité |
+| SOC – Contribution aux acteurs d'intérêt social | Qualité d'acteur d'intérêt social (économie sociale et solidaire, société à mission, catégorie juridique) |
+| GEQ – Indice d'écart de rémunération femmes/hommes | Tranche d'effectifs salariés |
+| IDR – Indice d'écart des rémunérations | Tranche d'effectifs salariés |
 
-Pour consulter la méthodologie complète par indicateur, voir la page [Méthodologie des données par défaut](/docs/donnees-par-defaut/methodologie).
+### Données mobilisées
+
+- **Empreintes macroéconomiques** de la France, par activité et par agrégat (production, valeur ajoutée, consommations intermédiaires), issues des [jeux de données statistiques](/docs/donnees-statistiques/catalogue) produits par La Société Nouvelle ;
+- **Indices de prix de production** par industrie, issus de la comptabilité nationale ;
+- **Caractéristiques des unités légales** issues du répertoire SIRENE : activité principale, tranche d'effectifs, appartenance à l'économie sociale et solidaire, qualité de société à mission, catégorie juridique, complétées de variables enrichies (caractère artisanal de l'activité au regard de la NAFA, qualité d'acteur d'intérêt social) ;
+- **Rapports statistiques anonymes** sur l'empreinte d'entreprises, exploités sous forme de statistiques agrégées par activité.
+
+### Méthode
+
+L'estimation d'une valeur par défaut suit, pour une sous-classe et une année données, les étapes suivantes. Leur application à chaque indicateur est détaillée dans les [méthodes par indicateur](/docs/donnees-par-defaut/methodologie).
+
+**1. Valeur de référence de l'activité.** La valeur de départ est l'empreinte de la production de l'industrie FIGARO à laquelle se rattache la sous-classe. Pour l'indicateur GHG, l'empreinte de la production propre à la sous-classe (A\*732) est retenue lorsqu'elle est disponible.
+
+**2. Prise en compte de la structure de production de l'activité.** Lorsqu'un taux de valeur ajoutée propre à l'activité détaillée est disponible, l'empreinte de la production est recomposée à partir de l'empreinte de la valeur ajoutée et de celle des consommations intermédiaires de l'industrie :
+
+> empreinte de la production = empreinte de la valeur ajoutée × taux de valeur ajoutée + empreinte des consommations intermédiaires × (1 − taux de valeur ajoutée)
+
+À défaut, l'empreinte de la production de l'industrie est reprise telle quelle.
+
+**3. Prise en compte des caractéristiques de l'unité légale.** Pour les indicateurs ART, SOC, GEQ et IDR, l'empreinte de la valeur ajoutée est fixée selon la caractéristique de l'unité légale (ex. 100 % pour un acteur d'intérêt social, pour l'indicateur SOC), avant recomposition de l'empreinte de la production selon la formule précédente.
+
+**4. Année de référence et actualisation.** Pour chaque année de 2010 à 2025, la valeur est établie à partir des empreintes de la même année lorsqu'elles sont disponibles ; à défaut, à partir de la dernière année disponible (pour les années plus récentes) ou de la première (pour les années plus anciennes). Pour les indicateurs exprimés en quantité par euro (GHG, NRG, WAT, MAT, WAS, HAZ), la valeur est actualisée par le rapport des indices de prix de production de l'industrie entre l'année de référence et l'année considérée.
+
+**5. Ajustement au regard des observations.** La valeur estimée est rapprochée des empreintes observées pour des entreprises de la même activité, issues de rapports statistiques anonymes. Le poids accordé aux observations croît avec leur nombre : l'ajustement reste marginal lorsque les observations sont peu nombreuses.
+
+### Incertitudes
+
+Chaque valeur par défaut est accompagnée d'une incertitude, exprimée en pourcentage de la valeur. L'incertitude reflète le niveau de détail des données mobilisées pour l'activité : elle est d'autant plus faible que les données disponibles sont précises et spécifiques à l'activité.
+
+Les incertitudes sont ajustées au regard des observations (rapports statistiques) disponibles pour l'activité.
+
+### Mises à jour et révisions
+
+Les données par défaut sont recalculées pour l'ensemble de la période 2010-2025 à chaque mise à jour des empreintes macroéconomiques ou des observations disponibles. Les valeurs déjà diffusées peuvent donc être révisées.
+
+### Précautions d'utilisation
+
+- Les données par défaut sont des estimations fondées sur des moyennes sectorielles : elles ne reflètent pas la situation propre d'une unité légale et ne se substituent pas à la mesure de son empreinte.
+- La précision des valeurs dépend du niveau de détail des données disponibles pour l'activité : elle est indiquée par l'incertitude associée à chaque valeur, qu'il convient de prendre en compte dans toute utilisation.
+- Les valeurs sont exprimées en euros courants de l'année : elles s'appliquent à des montants de la même année.

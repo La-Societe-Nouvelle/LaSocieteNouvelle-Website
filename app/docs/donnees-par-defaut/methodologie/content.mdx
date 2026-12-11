@@ -1,88 +1,118 @@
-## Données par défaut par indicateur
+## Méthodes par indicateur
 
-### Contribution à l'économie nationale
+Cette page détaille, pour chaque indicateur de l'Empreinte Sociétale, la méthode d'estimation des données par défaut des unités légales. Les étapes communes sont présentées dans la [présentation des données par défaut](/docs/donnees-par-defaut).
 
-La valeur par défaut affectée à une unité légale correspond au taux de contribution de la production de la division économique à laquelle elle appartient.
+Dans les descriptions ci-dessous, « empreinte de la valeur ajoutée » et « empreinte des consommations intermédiaires » désignent les empreintes de l'industrie FIGARO à laquelle se rattache l'activité. Lorsqu'aucun taux de valeur ajoutée propre à l'activité détaillée n'est disponible, la valeur par défaut est, pour tous les indicateurs, l'empreinte de la production de l'industrie.
 
-L'obtention de la valeur se fait à partir du code APE (activité principale de l'unité légale), présent au sein du répertoire SIRENE.
+### Synthèse
 
-### Contribution aux métiers d'art et aux savoir-faire
+| Indicateur | Critères (variables du répertoire SIRENE et variables enrichies) |
+| --- | --- |
+| ECO | `activitePrincipaleUniteLegale` |
+| ART | `activitePrincipaleUniteLegale`, `isActiviteArtisanale` (1) |
+| SOC | `activitePrincipaleUniteLegale`, `isActeurSocial` (2) |
+| IDR | `activitePrincipaleUniteLegale`, `trancheEffectifsUniteLegale` |
+| GEQ | `activitePrincipaleUniteLegale`, `trancheEffectifsUniteLegale` |
+| KNW | `activitePrincipaleUniteLegale` |
+| GHG | `activitePrincipaleUniteLegale` |
+| NRG | `activitePrincipaleUniteLegale` |
+| WAT | `activitePrincipaleUniteLegale` |
+| MAT | `activitePrincipaleUniteLegale` |
+| WAS | `activitePrincipaleUniteLegale` |
+| HAZ | `activitePrincipaleUniteLegale` |
 
-Dans le cas où aucun signe ne permet de reconnaître une activité artisanale ou un savoir-faire reconnu : la valeur affectée à l'unité légale correspond au taux de contribution aux métiers d'art et aux savoir-faire de la production de la division à laquelle elle appartient.
+(1) `isActiviteArtisanale` : variable enrichie, produite à partir de la nomenclature d'activités française du secteur des métiers de l'artisanat (NAFA) et de l'activité principale de l'unité légale.
 
-Dans le cas où son activité est inscrite au registre des métiers (information disponible au sein du répertoire SIRENE) ou elle figure au sein des entreprises labellisées EPV (Entreprive du Patrimoine Vivant), la valeur affectée à l'unité légale est obtenue à partir :
+(2) `isActeurSocial` : variable enrichie, produite à partir des variables `economieSocialeSolidaireUniteLegale`, `societeMissionUniteLegale` et `categorieJuridiqueUniteLegale`.
 
-- des taux de valeur ajoutée, de consommations intermédiaires et de consommations de capital fixe de la division économique ; et
-- des taux de contribution aux métiers d'art et aux savoir-faire des consommations (intermédiaires et capital fixe) de la division économique.
+### Contribution à l'économie nationale (ECO)
 
-L'hypothèse est alors faite que la valeur ajoutée nette de l'unité légale est 100% contributive aux métiers d'art et savoir-faire, et que la décomposition de sa production est similaire à celle de sa division économique.
+La valeur ajoutée produite par une unité légale française est entièrement contributive à l'économie nationale : l'empreinte de la valeur ajoutée est fixée à 100 %. La valeur par défaut est obtenue en combinant cette valeur avec l'empreinte des consommations intermédiaires, selon le taux de valeur ajoutée de l'activité.
 
-### Contribution aux acteurs d'intérêt social
+La valeur est ajustée au regard des observations disponibles (rapports statistiques).
 
-Dans le cas où aucun signe ne permet de reconnaître une unité légale comme ayant un intérêt social la valeur affectée à l'unité légale correspond au taux de contribution aux acteurs d'intérêt social de la production de la division à laquelle elle appartient.
+### Contribution aux métiers d'art et aux savoir-faire (ART)
 
-Dans le cas où l'unité légale est indiquée comme appartenant à l'économie sociale et solidaire ou comme société à mission (information disponible au sein du répertoire SIRENE, variables economieSocialeSolidaire et societeMission) la valeur affectée à l'unité légale est obtenue à partir :
+La valeur par défaut dépend du caractère artisanal de l'activité de l'unité légale (variable `isActiviteArtisanale`, établie à partir de la NAFA et de l'activité principale de l'unité légale) :
 
-- des taux de valeur ajoutée, de consommations intermédiaires et de consommations de capital fixe de la division économique ; et
-- des taux de contribution aux acteurs d'intérêt social des consommations (intermédiaires et capital fixe) de la division économique.
+- si l'activité de l'unité légale est artisanale, l'empreinte de la valeur ajoutée est fixée à 100 % ;
+- dans le cas contraire, elle est fixée à 0 %.
 
-L'hypothèse est alors faite que la décomposition de sa production est similaire à celle de sa division économique.
+La valeur par défaut est obtenue en combinant cette valeur avec l'empreinte des consommations intermédiaires, selon le taux de valeur ajoutée de l'activité.
 
-### Indice d'écart de rémunérations femmes/hommes
+La valeur est ajustée au regard des observations disponibles (rapports statistiques).
 
-Dans le cas où l'unité légale est employeuse avec un effectif supérieur ou égal à 2 personnes (information disponible au sein du répertoire SIRENE), la valeur affectée à l'unité légale correspond à l'indice d'écart de rémunérations femmes/hommes associé à la production de la division à laquelle elle appartient.
+### Contribution aux acteurs d'intérêt social (SOC)
 
-Dans le cas où l'unité légale est non-employeuse ou avec un effectif inférieur à 2 personnes (information disponible au sein du répertoire SIRENE), la valeur affectée à l'unité légale est obtenue à partir :
+La valeur par défaut dépend de la qualité d'acteur d'intérêt social de l'unité légale (variable `isActeurSocial`, établie à partir de son appartenance à l'économie sociale et solidaire, de sa qualité de société à mission et de sa catégorie juridique) :
 
-- des taux de valeur ajoutée, de consommations intermédiaires et de consommations de capital fixe de la division économique ; et
-- des indices d'écart de rémunérations femmes/hommes associés aux consommations (intermédiaires et capital fixe) de la division économique.
+- pour un acteur d'intérêt social, l'empreinte de la valeur ajoutée est fixée à 100 % ;
+- dans les autres cas, l'empreinte de la valeur ajoutée de l'industrie est retenue.
 
-L'hypothèse est alors faite que l'écart de rémunérations femmes/hommes associé à la valeur ajoutée nette de l'unité légale est de 0% (absence d'écart), et que la décomposition de sa production est similaire à celle de sa division économique.
+La valeur par défaut est obtenue en combinant cette valeur avec l'empreinte des consommations intermédiaires, selon le taux de valeur ajoutée de l'activité.
 
-L'obtention de la valeur se fait à partir du code APE (activité principale de l'unité légale) et du code de la tranche d'effectifs de l'unité légale, présents au sein du répertoire SIRENE.
+La valeur est ajustée au regard des observations disponibles (rapports statistiques).
 
-### Indice de répartition des rémunérations
+### Indice d'écart des rémunérations (IDR)
 
-*Description à venir*
+La valeur par défaut dépend de la tranche d'effectifs salariés de l'unité légale (répertoire SIRENE) :
 
-### Contribution à l'évolution des compétences et des connaissances
+| Tranche d'effectifs | Empreinte de la valeur ajoutée retenue |
+| --- | --- |
+| Unité non employeuse ou sans salarié (NN, 00) | 0 |
+| 1 à 9 salariés (01, 02, 03) | 25 % de l'empreinte de la valeur ajoutée de l'industrie |
+| 10 salariés ou plus | Empreinte de la valeur ajoutée de l'industrie |
 
-La valeur par défaut affectée à une unité légale correspond au taux de contribution à l'évolution des compétences et des connaissances de la production de la division économique à laquelle elle appartient.
+La valeur par défaut est obtenue en combinant cette valeur avec l'empreinte des consommations intermédiaires, selon le taux de valeur ajoutée de l'activité.
 
-L'obtention de la valeur se fait à partir du code APE (activité principale de l'unité légale), présent au sein du répertoire SIRENE.
+La valeur est ajustée au regard des observations disponibles (rapports statistiques).
 
-### Intensité d'émissions de gaz à effet de serre
+### Indice d'écart de rémunération femmes/hommes (GEQ)
 
-La valeur par défaut affectée à une unité légale correspond à l'intensité d'émission de gaz à effet de serre de la production de la division économique à laquelle elle appartient.
+La méthode est identique à celle de l'indicateur IDR : l'empreinte de la valeur ajoutée retenue dépend de la tranche d'effectifs salariés de l'unité légale (0 sans salarié, 25 % de l'empreinte de la valeur ajoutée de l'industrie de 1 à 9 salariés, empreinte de la valeur ajoutée de l'industrie au-delà).
 
-L'obtention de la valeur se fait à partir du code APE (activité principale de l'unité légale), présent au sein du répertoire SIRENE.
+La valeur est ajustée au regard des observations disponibles (rapports statistiques).
 
-### Intensité de consommation d'énergie
+### Contribution à l'évolution des compétences et des connaissances (KNW)
 
-La valeur par défaut affectée à une unité légale correspond à l'intensité de consommation d'énergie de la production de la division économique à laquelle elle appartient.
+La valeur par défaut est obtenue en combinant l'empreinte de la valeur ajoutée et l'empreinte des consommations intermédiaires de l'industrie, selon le taux de valeur ajoutée de l'activité.
 
-L'obtention de la valeur se fait à partir du code APE (activité principale de l'unité légale), présent au sein du répertoire SIRENE.
+La valeur est ajustée au regard des observations disponibles (rapports statistiques).
 
-### Intensité de consommation d'eau
+### Intensité d'émission de gaz à effet de serre (GHG)
 
-La valeur par défaut affectée à une unité légale correspond à l'intensité de consommation d'eau de la production de la division économique à laquelle elle appartient.
+Lorsqu'elle est disponible, l'empreinte de la production propre à la sous-classe (A\*732) est retenue ; elle résulte de la désagrégation des empreintes FIGARO à l'aide de modèles entrées-sorties nationaux plus détaillés (cf. [empreintes macroéconomiques](/docs/donnees-statistiques/jeux-de-donnees/macro_fpt)). À défaut, la valeur par défaut est obtenue en combinant l'empreinte de la valeur ajoutée et l'empreinte des consommations intermédiaires de l'industrie, selon le taux de valeur ajoutée de l'activité.
 
-L'obtention de la valeur se fait à partir du code APE (activité principale de l'unité légale), présent au sein du répertoire SIRENE.
+Les années de référence sont celles pour lesquelles l'empreinte A\*732 est disponible ; la valeur est actualisée par les indices de prix de production.
 
-### Intensité d'extraction de matières premières
+La valeur est ajustée au regard des observations disponibles (rapports statistiques).
 
-La valeur par défaut affectée à une unité légale correspond à l'intensité d'extraction de matières premières de la production de la division économique à laquelle elle appartient.
+### Intensité de consommation d'énergie (NRG)
 
-L'obtention de la valeur se fait à partir du code APE (activité principale de l'unité légale), présent au sein du répertoire SIRENE.
+La valeur par défaut est l'empreinte de la production de l'industrie, actualisée par les indices de prix de production.
 
-### Intensité d'utilisation de produits dangereux
+La valeur est ajustée au regard des observations disponibles (rapports statistiques).
 
-La valeur par défaut affectée à une unité légale correspond à l'intensité d'utilisation de produits dangereux de la production de la division économique à laquelle elle appartient.
+### Intensité de consommation d'eau (WAT)
 
-L'obtention de la valeur se fait à partir du code APE (activité principale de l'unité légale), présent au sein du répertoire SIRENE.
+La valeur par défaut est obtenue en combinant l'empreinte de la valeur ajoutée et l'empreinte des consommations intermédiaires de l'industrie, selon le taux de valeur ajoutée de l'activité, puis actualisée par les indices de prix de production.
 
-### Intensité de production de déchets
+La valeur est ajustée au regard des observations disponibles (rapports statistiques).
 
-La valeur par défaut affectée à une unité légale correspond à l'intensité de production de déchets de la production de la division économique à laquelle elle appartient.
+### Intensité d'extraction de matières premières (MAT)
 
-L'obtention de la valeur se fait à partir du code APE (activité principale de l'unité légale), présent au sein du répertoire SIRENE.
+La valeur par défaut est obtenue en combinant l'empreinte de la valeur ajoutée et l'empreinte des consommations intermédiaires de l'industrie, selon le taux de valeur ajoutée de l'activité, puis actualisée par les indices de prix de production.
+
+La valeur est ajustée au regard des observations disponibles (rapports statistiques).
+
+### Intensité de production de déchets (WAS)
+
+La valeur par défaut est obtenue en combinant l'empreinte de la valeur ajoutée et l'empreinte des consommations intermédiaires de l'industrie, selon le taux de valeur ajoutée de l'activité, puis actualisée par les indices de prix de production.
+
+La valeur est ajustée au regard des observations disponibles (rapports statistiques).
+
+### Intensité d'utilisation de produits dangereux (HAZ)
+
+La valeur par défaut est obtenue en combinant l'empreinte de la valeur ajoutée et l'empreinte des consommations intermédiaires de l'industrie, selon le taux de valeur ajoutée de l'activité, puis actualisée par les indices de prix de production.
+
+La valeur est ajustée au regard des observations disponibles (rapports statistiques).

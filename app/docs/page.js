@@ -43,7 +43,7 @@ export default function DocsHome() {
 
                   <h4 className="cta-card-title">Données par défaut</h4>
                   <p className="cta-card-text">
-                    Principes et méthodes de calcul des valeurs macroéconomiques par défaut.
+                    Estimation de l'Empreinte Sociétale des unités légales n'ayant pas publié leur empreinte.
                   </p>
                   <div className="cta-card-action">
                     En savoir plus
