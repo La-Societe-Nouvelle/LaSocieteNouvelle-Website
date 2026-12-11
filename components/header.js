@@ -192,7 +192,7 @@ const Header = () => {
                       <i className="bi bi-code-slash me-2"></i>
                       Développer
                     </NavDropdown.ItemText>
-                    <NavDropdown.Item href="https://lasocietenouvelle.readme.io/reference/getting-started-with-your-api" target="_blank" className="dropdown-subsection">
+                    <NavDropdown.Item href="https://api.sinese.fr/docs/" target="_blank" className="dropdown-subsection">
                       Utilisateurs de l'API publique
                     </NavDropdown.Item>
                     <NavDropdown.Item href="https://github.com/La-Societe-Nouvelle/" target="_blank" className="dropdown-subsection">

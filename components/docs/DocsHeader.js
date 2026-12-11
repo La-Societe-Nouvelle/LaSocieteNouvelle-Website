@@ -87,7 +87,7 @@ export default function DocsHeader() {
 
 
                 <Nav.Link
-                  href="https://lasocietenouvelle.readme.io/"
+                  href="https://api.sinese.fr/docs/"
                   target="_blank"
                   rel="noreferrer"
                 >

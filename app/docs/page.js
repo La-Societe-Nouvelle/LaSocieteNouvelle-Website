@@ -73,7 +73,7 @@ export default function DocsHome() {
             </Col>
 
             <Col md={3} className="mb-3">
-              <a className="cta-link" href="https://lasocietenouvelle.readme.io/reference" target="_blank" rel="noreferrer">
+              <a className="cta-link" href="https://api.sinese.fr/docs/" target="_blank" rel="noreferrer">
                 <div className="cta-card cta-card-dark">
                   <div className="cta-card-icon">
                     <i className="bi bi-code"></i>

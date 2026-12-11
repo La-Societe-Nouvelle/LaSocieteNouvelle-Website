@@ -135,7 +135,7 @@ export default function ApiPublique() {
                   Accédez à la documentation technique détaillée et exemples d'utilisation.
                 </p>
                 <a
-                  href="https://lasocietenouvelle.readme.io/"
+                  href="https://api.sinese.fr/docs/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-primary w-100"
