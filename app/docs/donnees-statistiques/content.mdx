@@ -1,19 +1,86 @@
-## Séries de données
+## Présentation générale
 
-La Société Nouvelle produit et met à disposition des jeux de données statistiques sur les impacts sociaux et environnementaux des activités économiques. 
-Les données visent à fournir un suivi de l'empreinte des activités économiques, ainsi que des éléments de comparaison pour les entreprises.
+### Objet
 
-### Accès aux données
+La Société Nouvelle produit et diffuse des statistiques sur les impacts sociaux et environnementaux des activités économiques. Ces statistiques sont de plusieurs natures :
 
-L'accès aux jeux de données s'effectue via l'API La Societe Nouvelle ou via le package CRAN lsnstat.
+- **des empreintes des activités économiques**, par pays, activité et année, pour les douze indicateurs de l'[Empreinte Sociétale](/docs/empreinte-societale) : impacts générés par la production, directement et tout au long des chaînes de valeur ;
+- **des comptes d'impacts directs**, qui décrivent les volumes d'impacts (émissions, consommations d'énergie et d'eau, déchets, etc.) générés directement par chaque activité ;
+- **des valeurs de référence sectorielles**, rattachables à une entreprise via son code APE : pour l'Empreinte Sociétale, pour les métriques de la norme de reporting de durabilité des PME (norme VS) et pour la répartition des émissions de gaz à effet de serre entre les comptes de charges du Plan comptable général ;
+- **des facteurs d'impacts monétaires**, qui associent un impact environnemental à un euro de dépense auprès d'une activité et d'un pays donnés.
+
+Elles répondent à trois usages principaux :
+
+- **l'analyse macroéconomique** : mesurer les impacts des activités et des économies nationales, et leur trajectoire au regard des objectifs nationaux ;
+- **l'analyse comparative** : situer les résultats d'une entreprise (Empreinte Sociétale, rapport de durabilité, comptabilité carbone) au regard de ceux de sa branche d'activité ;
+- **l'estimation** : évaluer, en l'absence de données propres, les impacts d'une entreprise ou de ses achats à partir de leurs caractéristiques économiques.
+
+### Producteur
+
+Les jeux de données sont produits par **La Société Nouvelle**, qui en assure la conception méthodologique, l'élaboration, la documentation et la diffusion. Selon les jeux de données, ils sont élaborés à partir :
+
+- de **données de la statistique publique**, française et internationale (Eurostat, OCDE, Insee, Urssaf, Assurance maladie, Organisation internationale du travail, Programme des Nations unies pour l'environnement, etc.), que La Société Nouvelle collecte, harmonise et complète ;
+- de **données comptables anonymisées**, transmises par des cabinets d'expertise comptable partenaires sous forme de rapports statistiques agrégés.
+
+Les données sont diffusées par le **répertoire SINESE** (Système d'information national sur l'empreinte sociétale des entreprises), qui recense par ailleurs l'Empreinte Sociétale des unités légales françaises. Les statistiques par activité y servent notamment de [valeurs par défaut](/docs/donnees-par-defaut) pour les entreprises n'ayant pas publié leur empreinte.
+
+### Processus de production
+
+Les jeux de données relèvent de trois modes d'élaboration.
+
+**Modélisation.** Les empreintes macroéconomiques, les valeurs de référence de l'Empreinte Sociétale et les facteurs d'impacts monétaires sont issus d'une même chaîne de modélisation :
+
+1. **Comptes d'impacts directs** : estimation, pour chaque indicateur, des impacts générés directement par chaque industrie de chaque pays et chaque année, dans la nomenclature des tableaux FIGARO (64 industries, 50 pays et zones), à partir de statistiques publiques. Les valeurs manquantes sont complétées par interpolation ou imputées par similarité avec des pays de structure proche (cf. [sources des comptes d'impacts directs](/docs/donnees-statistiques/sources-impacts-directs)).
+2. **Calcul des empreintes** : combinaison des comptes d'impacts directs avec les tableaux entrées-sorties multirégionaux FIGARO (Eurostat, JRC), afin d'intégrer les impacts indirects générés en amont des chaînes de valeur (cf. [méthodologie des empreintes](/docs/donnees-statistiques/methodologie)).
+3. **Projections** : prolongement des séries jusqu'en 2030, selon les tendances observées (séries tendancielles) ou selon les objectifs nationaux et préconisations retenus (séries objectifs, cf. [sources des objectifs](/docs/donnees-statistiques/sources-objectifs)).
+4. **Produits dérivés** : selon l'usage visé, les empreintes sont exprimées par euro de l'agrégat (empreintes macroéconomiques), par euro de production selon une convention micro-cohérente (valeurs de référence) ou par euro d'achat (facteurs d'impacts monétaires).
+
+**Compilation de statistiques publiques.** Les valeurs de référence pour la norme VS reprennent, sans modélisation de la chaîne de valeur, la statistique publique la plus adaptée à chaque métrique : les valeurs sont rapportées au chiffre d'affaires ou exprimées en part, en taux ou en heures par salarié, puis affectées aux divisions économiques à partir des regroupements d'activités des sources.
+
+**Exploitation de données comptables.** La répartition des émissions entre comptes de charges du Plan comptable général combine la structure des charges des entreprises, issue de rapports statistiques anonymisés transmis par des cabinets d'expertise comptable partenaires, aux valeurs de référence de l'Empreinte Sociétale.
+
+Quel que soit leur mode d'élaboration, les jeux de données font ensuite l'objet d'étapes communes :
+
+- **déclinaison selon les nomenclatures de diffusion** (branches, divisions économiques, codes APE ; pays et zones géographiques) ;
+- **prolongation des séries** jusqu'à 2025, par actualisation des dernières valeurs observées (jeux de données « _ext ») ;
+- **mise en forme normalisée** (format long, codes d'indicateurs, d'activités et de zones, [codes de statut](/docs/donnees-statistiques/nomenclatures#codes-de-statut-des-valeurs)) ;
+- **diffusion** dans la base du répertoire SINESE et mise à disposition via l'API.
+
+Les méthodes et les codes de calcul des empreintes sont publiés en accès libre ([dépôt GitHub lsnmacrofootprint](https://github.com/La-Societe-Nouvelle/lsnmacrofootprint/)). Les sources et méthodes propres à chaque jeu de données sont détaillées dans les fiches descriptives.
+
+### Principes de diffusion
+
+- **Accès libre** : les jeux de données sont diffusés en données ouvertes et réutilisables, y compris à des fins commerciales.
+- **Transparence des méthodes** : chaque groupe de jeux de données fait l'objet d'une fiche descriptive (sources, méthode, champ, unités, précautions d'utilisation, dictionnaire des variables) ; les codes de calcul sont publics.
+- **Statut des valeurs** : le statut particulier d'une valeur (non disponible, estimée, provisoire, etc.) est signalé par un [code de statut](/docs/donnees-statistiques/nomenclatures#codes-de-statut-des-valeurs).
+- **Révisions** : à chaque mise à jour, l'ensemble des séries d'un jeu de données est recalculé, afin d'intégrer les dernières données sources disponibles. Les valeurs diffusées antérieurement peuvent donc être révisées ; la date de dernière mise à jour est indiquée dans les tables par la variable « lastupdate ».
 
 ### Jeux de données
 
-Liste des jeux de données statistiques macroéconomiques disponibles.
+Les jeux de données sont organisés en cinq groupes, selon leur contenu et leur usage. La liste complète figure dans le [catalogue](/docs/donnees-statistiques/catalogue).
 
-#### Données macroéconomiques
+| Groupe | Contenu | Usage |
+| --- | --- | --- |
+| [Empreintes macroéconomiques FIGARO](/docs/donnees-statistiques/jeux-de-donnees/macro_fpt) | Empreintes sociales et environnementales des activités économiques, par pays et par industrie | Analyse macroéconomique des impacts des activités et des économies nationales |
+| [Données comparatives – Empreinte Sociétale](/docs/donnees-statistiques/jeux-de-donnees/ese_macro_ref) | Valeurs de référence de l'Empreinte Sociétale par division économique | Analyse comparative à l'échelle d'une entreprise, vis-à-vis de sa branche |
+| [Données comparatives – Norme VS](/docs/donnees-statistiques/jeux-de-donnees/csrd_vs_cps_ref) | Valeurs de référence pour les métriques de la norme VS (ex-VSME) | Analyse comparative à l'échelle d'une entreprise, vis-à-vis de sa branche |
+| [Données comparatives – Alignement PCG](/docs/donnees-statistiques/jeux-de-donnees/pcg_ges_ref) | Émissions de gaz à effet de serre par groupe de comptes du Plan comptable général | Analyse comparative de la répartition des émissions par type d'achats, selon les comptes du PCG |
+| [Facteurs d'impacts monétaires](/docs/donnees-statistiques/jeux-de-donnees/env_factors) | Impacts environnementaux par euro de dépense | Estimation des impacts associés aux achats à partir de leurs montants |
 
-Principaux jeux de données relatives aux empreintes des activités économiques :
-- [Empreintes des activités économiques - données historiques (macro_fpt)](/docs/donnees-statistiques/jeux-de-donnees/macro_fpt)
-- [Empreintes des activités économiques - tendances (macro_fpt_trd)](/docs/donnees-statistiques/jeux-de-donnees/macro_fpt_trd)
-- [Objectifs annuels par activités économiques à horizon 2030 (macro_fpt_tgt)](/docs/donnees-statistiques/jeux-de-donnees/macro_fpt_tgt)
+### Accès aux données
+
+Les jeux de données sont accessibles :
+
+- par l'**API SINESE** : [documentation de l'API](https://api.sinese.fr/docs/) ;
+- par le package R **lsnstat**, disponible sur le CRAN ;
+- en consultation et en téléchargement dans le [Databrowser](/databrowser).
+
+### Licence et citation
+
+Les jeux de données sont diffusés sous la **Licence Ouverte / Open Licence version 2.0** (Etalab). Leur réutilisation est libre, sous réserve de mentionner la source :
+
+> La Société Nouvelle, répertoire SINESE – [identifiant du jeu de données], [date d'extraction].
+
+### Contact
+
+Pour toute question relative aux données : [formulaire de contact](https://lasocietenouvelle.org/contact) ou **contact@lasocietenouvelle.org**.

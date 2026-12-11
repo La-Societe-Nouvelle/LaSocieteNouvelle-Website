@@ -1,34 +1,23 @@
 import DocsPageLayout from '../../../components/docs/DocsPageLayout';
 import Content from './content.mdx';
+import { datasetsNavigation, datasetsNavigationTitle } from './navigation';
 import 'katex/dist/katex.min.css'
 
 export const metadata = {
-  title: 'Empreinte Sociétale - Documentation',
-  description: 'Méthodologie et présentation des 12 indicateurs du référentiel de l\'Empreinte Sociétale',
+  title: 'Données statistiques - Documentation',
+  description: 'Présentation générale des jeux de données statistiques publics du répertoire SINESE : contenu, accès, licence et documentation.',
 };
-
-
-const navigation = [
-  {
-    href: '/docs/donnees-statistiques/methodologie',
-    title: 'Méthodologie',
-  },
-  {
-    href: '/docs/donnees-statistiques/sources-impacts-directs',
-    title: 'Sources - Impacts directs',
-  },
-  {
-    href: '/docs/donnees-statistiques/sources-objectifs',
-    title: 'Sources - Objectifs 2030',
-  }
-];
 
 export default function DonneesStatistiquesPage() {
   return (
     <DocsPageLayout
       title="Données statistiques"
-      navigation={navigation}
-      navigationTitle="SECTIONS DÉTAILLÉES"
+      breadcrumb={[
+        { href: '/docs', title: 'Documentation' },
+        { title: 'Données statistiques' }
+      ]}
+      navigation={datasetsNavigation}
+      navigationTitle={datasetsNavigationTitle}
     >
       <Content />
     </DocsPageLayout>

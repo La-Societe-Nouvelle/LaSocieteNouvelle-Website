@@ -142,6 +142,40 @@
         }
       }
 
+      // Catalogue des jeux de données : largeurs de colonnes identiques d'un tableau à l'autre
+      .docs-catalogue table {
+        table-layout: fixed;
+
+        th:nth-child(1) { width: 32%; }
+        th:nth-child(2) { width: auto; }
+        th:nth-child(3) { width: 16%; }
+        th:nth-child(4) { width: 13%; }
+
+        td:first-child code {
+          word-break: break-all;
+        }
+
+        th:nth-child(4),
+        td:nth-child(4) {
+          text-align: center;
+        }
+      }
+
+      .docs-catalogue-link {
+        display: inline-flex;
+        align-items: center;
+        font-size: 1.05rem;
+        color: $docs-accent;
+
+        .bi-box-arrow-up-right {
+          font-size: 0.7rem;
+        }
+
+        &:hover {
+          color: $primary;
+        }
+      }
+
       img {
         max-width: 100%;
         height: auto;

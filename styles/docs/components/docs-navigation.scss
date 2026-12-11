@@ -40,12 +40,24 @@
           padding-left: 1rem;
         }
 
-        &.sidebar-title {
+        &.sidebar-title,
+        &.active {
           color: $docs-accent;
           font-weight: 600;
           background: rgba($docs-accent, 0.1);
           border-left-color: $docs-accent;
         }
       }
-      
+
+     // Intertitre de groupe de liens (ex. « Fiches descriptives »)
+     .docs-navigation-heading {
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: rgba($primary, 0.6);
+        padding: 0 0.75rem;
+        margin: 1rem 0 0.35rem;
+      }
+
 }

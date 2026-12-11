@@ -1,0 +1,97 @@
+## Données comparatives – Norme VS
+
+### Résumé
+
+| Rubrique | Contenu |
+| --- | --- |
+| **Identifiants** | `csrd_vs_cps_ref_a_a88`, `csrd_vs_cps_ref_a_ext_a88` |
+| **Contenu** | Valeurs de référence sectorielles pour les métriques de la norme VS (VSME) |
+| **Champ géographique** | France |
+| **Nomenclature** | A\*88 (divisions économiques) |
+| **Période** | 2010-2024 (observées), 2025 (prolongées) |
+| **Unité** | Unité de la métrique |
+| **Producteur** | La Société Nouvelle, à partir de données de la statistique publique |
+| **Mode d'élaboration** | Compilation et retraitement de statistiques publiques |
+| **Licence** | Licence Ouverte / Open Licence 2.0 (Etalab) |
+| **Statut** | Disponible |
+
+### Présentation
+
+Les jeux de données « csrd_vs_cps_ref » fournissent des valeurs de référence sectorielles pour les métriques de la norme volontaire de reporting de durabilité pour les PME non cotées (norme VS, ou VSME, publiée par l'EFRAG). Elles sont établies pour la France et par division économique (A\*88), afin d'être rattachées directement à une entreprise via son code APE, et permettent de situer les métriques publiées par une entreprise au regard de la moyenne de son secteur d'activité.
+
+Il s'agit d'un traitement et d'une compilation de données de la statistique publique : les valeurs reprennent des statistiques publiques existantes (Eurostat, OCDE, Insee, Assurance maladie), rattachées aux divisions économiques et mises au format des métriques de la norme, sans modélisation de la chaîne de valeur.
+
+### Jeux de données
+
+| Identifiant | Séries | Années |
+| --- | --- | --- |
+| `csrd_vs_cps_ref_a_a88` | Observées | 2010-2024 au plus, selon la métrique et la disponibilité des sources |
+| `csrd_vs_cps_ref_a_ext_a88` | Observées et prolongées | 2010-2025 |
+
+### Sources et méthode
+
+Pour chaque métrique, la statistique publique la plus adaptée est retenue. Conformément au périmètre de la norme, les valeurs portent sur les impacts directs des activités (propres opérations de l'entreprise).
+
+Selon la métrique, chaque valeur est rapportée au chiffre d'affaires ou exprimée en part, en taux ou en heures par salarié, puis affectée à chaque division A\*88 à partir du regroupement d'activités utilisé par la source (variable « sector_ref »). Les séries ne font l'objet d'aucune interpolation : les années non couvertes par les sources ne sont pas renseignées. Le jeu de données `csrd_vs_cps_ref_a_ext_a88` prolonge les séries jusqu'à 2025 par actualisation des dernières valeurs observées.
+
+| Module | Thème | Principales sources |
+| --- | --- | --- |
+| B3 | Énergie et émissions de gaz à effet de serre | Eurostat : comptes physiques des flux d'énergie (env_ac_pefasu) et production par branche (nama_10_a64) ; comptes d'impacts directs et tableaux FIGARO pour les émissions des scopes 1 et 2 |
+| B6 | Eau | OCDE : comptes de l'eau (Water PSUT) |
+| B7 | Utilisation des ressources, économie circulaire et gestion des déchets | OCDE : production de déchets par secteur (DSD_WSECTOR) ; base SCP-HAT (utilisation de matières) |
+| B8 | Effectifs : caractéristiques générales | Insee : Base Tous Salariés, DADS |
+| B9 | Effectifs : santé et sécurité | Assurance maladie : statistiques des accidents du travail et maladies professionnelles |
+| B10 | Effectifs : rémunération, négociation collective et formation | Insee : Base Tous Salariés, DADS ; Eurostat : enquête sur la formation professionnelle continue (CVTS) |
+
+### Champ et couverture
+
+Les métriques couvertes relèvent des modules B3, B6, B7, B8, B9 et B10 de la norme (seize métriques du module de base). Les valeurs sont disponibles pour la France et pour les divisions économiques de la nomenclature A\*88. Les séries observées couvrent au plus les années 2010 à 2024, selon la métrique et la disponibilité des sources ; le jeu de données `csrd_vs_cps_ref_a_ext_a88` couvre les années 2010 à 2025.
+
+### Unités
+
+Chaque métrique est exprimée dans son unité propre, précisée par la variable « unit » : quantité par euro de chiffre d'affaires, part, taux ou heures par salarié, selon la métrique. Les montants monétaires sont exprimés en euros courants.
+
+### Précautions d'utilisation
+
+- Les valeurs sont des moyennes sectorielles, qui peuvent ne pas être représentatives des activités ou de la situation propre d'une entreprise : un écart à la valeur de référence ne traduit donc pas nécessairement une moins bonne performance.
+- Les valeurs portent sur les impacts directs des activités ; elles se comparent aux métriques publiées par une entreprise sur le périmètre de ses propres opérations.
+- Les valeurs sont affectées aux divisions à partir des regroupements d'activités des sources : des divisions relevant d'un même regroupement peuvent présenter des valeurs identiques.
+- Les sources et les années disponibles diffèrent selon les métriques ; les valeurs prolongées (`_ext`) sont des estimations, et non des observations.
+
+### Mises à jour et révisions
+
+Les jeux de données sont recalculés intégralement à chaque mise à jour, à partir des dernières versions des sources mobilisées. Les valeurs déjà diffusées peuvent donc être révisées, notamment lorsque les producteurs des sources révisent leurs propres séries.
+
+### Dictionnaire des variables
+
+La table est au format long : chaque ligne correspond à une valeur pour une division, une métrique et une année. Les types indiqués sont donnés à titre indicatif.
+
+| Variable | Description | Type | Jeux de données |
+| --- | --- | --- | --- |
+| **area** | Code de la zone géographique (FRA) | Texte | Tous |
+| **division** | Code de la division économique (A\*88) | Texte (2) | Tous |
+| **metric_id** | Identifiant de la métrique de la norme VS | Texte | Tous |
+| **year** | Année de référence | Texte (4) | Tous |
+| **value** | Valeur de la métrique (non renseignée si la source ne couvre pas l'année) | Numérique | Tous |
+| **sector_ref** | Regroupement d'activités de la source à partir duquel la valeur est affectée à la division | Texte | Tous |
+| **unit** | Unité de la métrique | Texte | Tous |
+| **source** | Source statistique | Texte | Tous |
+
+### Accès aux données
+
+Les jeux de données sont accessibles :
+
+- par l'**API SINESE**, sous leur identifiant (ex. `csrd_vs_cps_ref_a_ext_a88`) : [documentation de l'API](https://api.sinese.fr/docs/) ;
+- par le package R **lsnstat**.
+
+### Exemple d'utilisation
+
+Le jeu de données `csrd_vs_cps_ref_a_ext_a88` fournit, pour chaque division économique (A\*88), une valeur de référence pour l'écart de rémunération entre les femmes et les hommes, de 2010 à 2025.
+
+### Pour en savoir plus
+
+- [Nomenclatures et codes](/docs/donnees-statistiques/nomenclatures)
+- [Catalogue des jeux de données](/docs/donnees-statistiques/catalogue)
+- Norme volontaire de reporting de durabilité pour les PME non cotées (VSME), EFRAG
+
+**Producteur :** La Société Nouvelle – [formulaire de contact](https://lasocietenouvelle.org/contact) – contact@lasocietenouvelle.org

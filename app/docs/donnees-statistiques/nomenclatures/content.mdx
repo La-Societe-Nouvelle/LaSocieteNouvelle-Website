@@ -1,0 +1,306 @@
+## Nomenclatures et codes
+
+Cette page présente les référentiels communs à l'ensemble des jeux de données statistiques : indicateurs, agrégats économiques, nomenclatures d'activités, pays et zones géographiques, et codes de statut des valeurs.
+
+### Indicateurs de l'Empreinte Sociétale
+
+Les codes ci-dessous sont ceux de la variable « indic ». La dernière colonne précise si des séries objectifs (trajectoires cibles pour la France) sont diffusées pour l'indicateur.
+
+| Code | Libellé | Description | Unité | Série objectif |
+| --- | --- | --- | --- | --- |
+| | ***Création de la valeur*** | | | |
+| **ECO** | [Contribution à l'économie française](/docs/empreinte-societale/indicateurs/eco) | Part de la valeur produite sur le territoire français | % | Non |
+| **ART** | [Contribution aux métiers d'art et aux savoir-faire](/docs/empreinte-societale/indicateurs/art) | Part de la valeur produite par des entreprises artisanales, créatives ou dont le savoir-faire est reconnu (ex. label EPV) | % | Non |
+| **SOC** | [Contribution aux acteurs d'intérêt social](/docs/empreinte-societale/indicateurs/soc) | Part de la valeur produite par des acteurs ayant un intérêt social (ex. structures de l'ESS, sociétés à mission) | % | Oui |
+| | ***Empreinte sociale*** | | | |
+| **IDR** | [Indice d'écart des rémunérations](/docs/empreinte-societale/indicateurs/idr) | Rapport interdécile D9/D1 des taux horaires | – | Non |
+| **GEQ** | [Indice d'écart de rémunération femmes/hommes](/docs/empreinte-societale/indicateurs/geq) | Écart entre le taux horaire brut moyen des femmes et des hommes | % (1) | Oui |
+| **KNW** | [Contribution à l'évolution des compétences et des connaissances](/docs/empreinte-societale/indicateurs/knw) | Part de la valeur produite contribuant à la recherche, à la formation ou à l'enseignement | % | Oui |
+| | ***Empreinte environnementale*** | | | |
+| **GHG** | [Intensité d'émission de gaz à effet de serre](/docs/empreinte-societale/indicateurs/ghg) | Quantité émise de gaz à effet de serre | gCO2e/€ | Oui |
+| **MAT** | [Intensité d'extraction de matières premières](/docs/empreinte-societale/indicateurs/mat) | Quantité extraite de matières premières (minerais, fossiles, biomasse) | g/€ | Oui |
+| **WAS** | [Intensité de production de déchets](/docs/empreinte-societale/indicateurs/was) | Quantité produite de déchets | g/€ | Oui |
+| **NRG** | [Intensité de consommation d'énergie](/docs/empreinte-societale/indicateurs/nrg) | Quantité consommée d'énergie primaire | kJ/€ | Oui |
+| **WAT** | [Intensité de consommation d'eau](/docs/empreinte-societale/indicateurs/wat) | Quantité consommée d'eau | L/€ | Oui |
+| **HAZ** | [Intensité d'utilisation de produits dangereux](/docs/empreinte-societale/indicateurs/haz) | Quantité utilisée de produits classifiés comme dangereux pour la santé ou l'environnement | g/€ | Non |
+
+(1) Valeur exprimée en pourcentage du taux horaire brut moyen, et non en pourcentage de la valeur produite comme pour les autres indicateurs de contribution.
+
+Le détail des objectifs retenus est présenté dans les [sources des objectifs](/docs/donnees-statistiques/sources-objectifs).
+
+### Agrégats économiques
+
+Les données sont déclinées selon les agrégats de la comptabilité nationale suivants (variable « aggregate ») :
+
+| Code | Agrégat | Définition |
+| --- | --- | --- |
+| **PRD** | Production | Valeur des biens et services produits par l'activité |
+| **IC** | Consommations intermédiaires | Biens et services consommés au cours du processus de production |
+| **CFC** | Consommations de capital fixe | Dépréciation des actifs fixes utilisés dans la production |
+| **GVA** | Valeur ajoutée brute | Production diminuée des consommations intermédiaires |
+| **NVA** | Valeur ajoutée nette | Valeur ajoutée brute diminuée des consommations de capital fixe |
+
+### Nomenclatures d'activités
+
+Les activités économiques sont décrites selon les niveaux d'agrégation suivants, articulés avec la nomenclature d'activités française (NAF rév. 2). Le niveau A\*88 permet de rattacher directement une entreprise à une valeur de référence via son code APE.
+
+| Nomenclature | Niveau | Remarque |
+| --- | --- | --- |
+| **A\*10, A\*21** | Regroupements d'industries FIGARO | Agrégation des industries A\*64 |
+| **A\*38** | Branches d'activités | Correspondance avec les divisions ci-dessous |
+| **A\*64** | Industries FIGARO | Nomenclature des tableaux FIGARO |
+| **A\*88** | Divisions économiques | Deux premiers caractères du code APE |
+| **A\*732** | Sous-classes de la NAF (code APE) | Indicateur GHG uniquement |
+
+### Divisions économiques
+
+Le tableau ci-dessous présente les 88 divisions de la NAF rév. 2 (A\*88) et leur rattachement aux branches A\*38 et aux industries FIGARO (A\*64), utilisé pour la diffusion des données en nomenclature A\*88.
+
+| Code | Division économique | A\*38 | A\*64 |
+| --- | --- | --- | --- |
+| 01 | Culture et production animale, chasse et services annexes | AZ | A01 |
+| 02 | Sylviculture et exploitation forestière | AZ | A02 |
+| 03 | Pêche et aquaculture | AZ | A03 |
+| 05 | Extraction de houille et de lignite | BZ | B |
+| 06 | Extraction d'hydrocarbures | BZ | B |
+| 07 | Extraction de minerais métalliques | BZ | B |
+| 08 | Autres industries extractives | BZ | B |
+| 09 | Services de soutien aux industries extractives | BZ | B |
+| 10 | Industries alimentaires | CA | C10T12 |
+| 11 | Fabrication de boissons | CA | C10T12 |
+| 12 | Fabrication de produits à base de tabac | CA | C10T12 |
+| 13 | Fabrication de textiles | CB | C13T15 |
+| 14 | Industrie de l'habillement | CB | C13T15 |
+| 15 | Industrie du cuir et de la chaussure | CB | C13T15 |
+| 16 | Travail du bois et fabrication d'articles en bois et en liège, à l'exception des meubles ; fabrication d'articles en vannerie et sparterie | CC | C16 |
+| 17 | Industrie du papier et du carton | CC | C17 |
+| 18 | Imprimerie et reproduction d'enregistrements | CC | C18 |
+| 19 | Cokéfaction et raffinage | CD | C19 |
+| 20 | Industrie chimique | CE | C20 |
+| 21 | Industrie pharmaceutique | CF | C21 |
+| 22 | Fabrication de produits en caoutchouc et en plastique | CG | C22 |
+| 23 | Fabrication d'autres produits minéraux non métalliques | CG | C23 |
+| 24 | Métallurgie | CH | C24 |
+| 25 | Fabrication de produits métalliques, à l'exception des machines et des équipements | CH | C25 |
+| 26 | Fabrication de produits informatiques, électroniques et optiques | CI | C26 |
+| 27 | Fabrication d'équipements électriques | CJ | C27 |
+| 28 | Fabrication de machines et équipements n.c.a. | CK | C28 |
+| 29 | Industrie automobile | CL | C29 |
+| 30 | Fabrication d'autres matériels de transport | CL | C30 |
+| 31 | Fabrication de meubles | CM | C31_32 |
+| 32 | Autres industries manufacturières | CM | C31_32 |
+| 33 | Réparation et installation de machines et d'équipements | CM | C33 |
+| 35 | Production et distribution d'électricité, de gaz, de vapeur et d'air conditionné | DZ | D35 |
+| 36 | Captage, traitement et distribution d'eau | EZ | E36 |
+| 37 | Collecte et traitement des eaux usées | EZ | E37T39 |
+| 38 | Collecte, traitement et élimination des déchets ; récupération | EZ | E37T39 |
+| 39 | Dépollution et autres services de gestion des déchets | EZ | E37T39 |
+| 41 | Construction de bâtiments | FZ | F |
+| 42 | Génie civil | FZ | F |
+| 43 | Travaux de construction spécialisés | FZ | F |
+| 45 | Commerce et réparation d'automobiles et de motocycles | GZ | G45 |
+| 46 | Commerce de gros, à l'exception des automobiles et des motocycles | GZ | G46 |
+| 47 | Commerce de détail, à l'exception des automobiles et des motocycles | GZ | G47 |
+| 49 | Transports terrestres et transport par conduites | HZ | H49 |
+| 50 | Transports par eau | HZ | H50 |
+| 51 | Transports aériens | HZ | H51 |
+| 52 | Entreposage et services auxiliaires des transports | HZ | H52 |
+| 53 | Activités de poste et de courrier | HZ | H53 |
+| 55 | Hébergement | IZ | I |
+| 56 | Restauration | IZ | I |
+| 58 | Édition | JA | J58 |
+| 59 | Production de films cinématographiques, de vidéo et de programmes de télévision ; enregistrement sonore et édition musicale | JA | J59_60 |
+| 60 | Programmation et diffusion | JA | J59_60 |
+| 61 | Télécommunications | JB | J61 |
+| 62 | Programmation, conseil et autres activités informatiques | JC | J62_63 |
+| 63 | Services d'information | JC | J62_63 |
+| 64 | Activités des services financiers, hors assurance et caisses de retraite | KZ | K64 |
+| 65 | Assurance | KZ | K65 |
+| 66 | Activités auxiliaires de services financiers et d'assurance | KZ | K66 |
+| 68 | Activités immobilières | LZ | L68 |
+| 69 | Activités juridiques et comptables | MA | M69_70 |
+| 70 | Activités des sièges sociaux ; conseil de gestion | MA | M69_70 |
+| 71 | Activités d'architecture et d'ingénierie ; activités de contrôle et analyses techniques | MA | M71 |
+| 72 | Recherche-développement scientifique | MB | M72 |
+| 73 | Publicité et études de marché | MC | M73 |
+| 74 | Autres activités spécialisées, scientifiques et techniques | MC | M74_75 |
+| 75 | Activités vétérinaires | MC | M74_75 |
+| 77 | Activités de location et location-bail | NZ | N77 |
+| 78 | Activités liées à l'emploi | NZ | N78 |
+| 79 | Activités des agences de voyage, voyagistes, services de réservation et activités connexes | NZ | N79 |
+| 80 | Enquêtes et sécurité | NZ | N80T82 |
+| 81 | Services relatifs aux bâtiments et aménagement paysager | NZ | N80T82 |
+| 82 | Activités administratives et autres activités de soutien aux entreprises | NZ | N80T82 |
+| 84 | Administration publique et défense ; sécurité sociale obligatoire | OZ | O84 |
+| 85 | Enseignement | PZ | P85 |
+| 86 | Activités pour la santé humaine | QA | Q86 |
+| 87 | Hébergement médico-social et social | QB | Q87_88 |
+| 88 | Action sociale sans hébergement | QB | Q87_88 |
+| 90 | Activités créatives, artistiques et de spectacle | RZ | R90T92 |
+| 91 | Bibliothèques, archives, musées et autres activités culturelles | RZ | R90T92 |
+| 92 | Organisation de jeux de hasard et d'argent | RZ | R90T92 |
+| 93 | Activités sportives, récréatives et de loisirs | RZ | R93 |
+| 94 | Activités des organisations associatives | SZ | S94 |
+| 95 | Réparation d'ordinateurs et de biens personnels et domestiques | SZ | S95 |
+| 96 | Autres services personnels | SZ | S96 |
+| 97 | Activités des ménages en tant qu'employeurs de personnel domestique | TZ | T |
+| 98 | Activités indifférenciées des ménages en tant que producteurs de biens et services pour usage propre | TZ | T |
+| 99 | Activités des organisations et organismes extraterritoriaux | UZ | U |
+
+La division 99 est exclue des jeux de données diffusés en nomenclature A\*88, et la branche UZ des lignes de branche des jeux de données en nomenclature A\*38.
+
+### Industries FIGARO
+
+Le tableau ci-dessous présente les 64 industries des tableaux entrées-sorties FIGARO (A\*64), utilisées pour l'établissement des comptes d'impacts directs et le calcul des empreintes, et leur correspondance avec les divisions de la NAF rév. 2.
+
+| Code | Industrie FIGARO | Divisions NAF |
+| --- | --- | --- |
+| A01 | Culture et production animale, chasse et services annexes | 01 |
+| A02 | Sylviculture et exploitation forestière | 02 |
+| A03 | Pêche et aquaculture | 03 |
+| B | Industries extractives | 05 à 09 |
+| C10T12 | Industries alimentaires, fabrication de boissons et de produits à base de tabac | 10 à 12 |
+| C13T15 | Fabrication de textiles, industries de l'habillement, du cuir et de la chaussure | 13 à 15 |
+| C16 | Travail du bois et fabrication d'articles en bois et en liège | 16 |
+| C17 | Industrie du papier et du carton | 17 |
+| C18 | Imprimerie et reproduction d'enregistrements | 18 |
+| C19 | Cokéfaction et raffinage | 19 |
+| C20 | Industrie chimique | 20 |
+| C21 | Industrie pharmaceutique | 21 |
+| C22 | Fabrication de produits en caoutchouc et en plastique | 22 |
+| C23 | Fabrication d'autres produits minéraux non métalliques | 23 |
+| C24 | Métallurgie | 24 |
+| C25 | Fabrication de produits métalliques, à l'exception des machines et des équipements | 25 |
+| C26 | Fabrication de produits informatiques, électroniques et optiques | 26 |
+| C27 | Fabrication d'équipements électriques | 27 |
+| C28 | Fabrication de machines et équipements n.c.a. | 28 |
+| C29 | Industrie automobile | 29 |
+| C30 | Fabrication d'autres matériels de transport | 30 |
+| C31_32 | Fabrication de meubles et autres industries manufacturières | 31, 32 |
+| C33 | Réparation et installation de machines et d'équipements | 33 |
+| D35 | Production et distribution d'électricité, de gaz, de vapeur et d'air conditionné | 35 |
+| E36 | Captage, traitement et distribution d'eau | 36 |
+| E37T39 | Collecte et traitement des eaux usées et des déchets, dépollution | 37 à 39 |
+| F | Construction | 41 à 43 |
+| G45 | Commerce et réparation d'automobiles et de motocycles | 45 |
+| G46 | Commerce de gros, à l'exception des automobiles et des motocycles | 46 |
+| G47 | Commerce de détail, à l'exception des automobiles et des motocycles | 47 |
+| H49 | Transports terrestres et transport par conduites | 49 |
+| H50 | Transports par eau | 50 |
+| H51 | Transports aériens | 51 |
+| H52 | Entreposage et services auxiliaires des transports | 52 |
+| H53 | Activités de poste et de courrier | 53 |
+| I | Hébergement et restauration | 55, 56 |
+| J58 | Édition | 58 |
+| J59_60 | Production audiovisuelle, enregistrement sonore, programmation et diffusion | 59, 60 |
+| J61 | Télécommunications | 61 |
+| J62_63 | Programmation, conseil et autres activités informatiques ; services d'information | 62, 63 |
+| K64 | Activités des services financiers, hors assurance et caisses de retraite | 64 |
+| K65 | Assurance | 65 |
+| K66 | Activités auxiliaires de services financiers et d'assurance | 66 |
+| L68 | Activités immobilières | 68 |
+| M69_70 | Activités juridiques et comptables ; activités des sièges sociaux, conseil de gestion | 69, 70 |
+| M71 | Activités d'architecture et d'ingénierie ; contrôle et analyses techniques | 71 |
+| M72 | Recherche-développement scientifique | 72 |
+| M73 | Publicité et études de marché | 73 |
+| M74_75 | Autres activités spécialisées, scientifiques et techniques ; activités vétérinaires | 74, 75 |
+| N77 | Activités de location et location-bail | 77 |
+| N78 | Activités liées à l'emploi | 78 |
+| N79 | Activités des agences de voyage, voyagistes, services de réservation | 79 |
+| N80T82 | Enquêtes et sécurité, services relatifs aux bâtiments, activités de soutien aux entreprises | 80 à 82 |
+| O84 | Administration publique et défense ; sécurité sociale obligatoire | 84 |
+| P85 | Enseignement | 85 |
+| Q86 | Activités pour la santé humaine | 86 |
+| Q87_88 | Hébergement médico-social et social ; action sociale sans hébergement | 87, 88 |
+| R90T92 | Activités créatives, artistiques et de spectacle ; activités culturelles ; jeux de hasard et d'argent | 90 à 92 |
+| R93 | Activités sportives, récréatives et de loisirs | 93 |
+| S94 | Activités des organisations associatives | 94 |
+| S95 | Réparation d'ordinateurs et de biens personnels et domestiques | 95 |
+| S96 | Autres services personnels | 96 |
+| T | Activités des ménages en tant qu'employeurs ; activités indifférenciées des ménages | 97, 98 |
+| U | Activités des organisations et organismes extraterritoriaux | 99 |
+
+Les regroupements A\*10 et A\*21 diffusés dans les jeux de données « macro_fpt » sont obtenus par agrégation de ces industries.
+
+### Pays et zones géographiques
+
+Le tableau ci-dessous présente les pays des tableaux entrées-sorties FIGARO : les 27 États membres de l'Union européenne, le Royaume-Uni, 21 autres pays partenaires et le reste du monde. Le code FIGARO est celui des tableaux sources ; le code de zone (code ISO à trois lettres) est celui utilisé dans les jeux de données diffusés (variables « country » ou « area »).
+
+| Code FIGARO | Code de zone | Pays | Union européenne |
+| --- | --- | --- | --- |
+| AR | ARG | Argentine | Non |
+| AT | AUT | Autriche | Oui |
+| AU | AUS | Australie | Non |
+| BE | BEL | Belgique | Oui |
+| BG | BGR | Bulgarie | Oui |
+| BR | BRA | Brésil | Non |
+| CA | CAN | Canada | Non |
+| CH | CHE | Suisse | Non |
+| CN | CHN | Chine | Non |
+| CY | CYP | Chypre | Oui |
+| CZ | CZE | Tchéquie | Oui |
+| DE | DEU | Allemagne | Oui |
+| DK | DNK | Danemark | Oui |
+| EE | EST | Estonie | Oui |
+| ES | ESP | Espagne | Oui |
+| FI | FIN | Finlande | Oui |
+| FR | FRA | France | Oui |
+| GB | GBR | Royaume-Uni | Non |
+| GR | GRC | Grèce | Oui |
+| HR | HRV | Croatie | Oui |
+| HU | HUN | Hongrie | Oui |
+| ID | IDN | Indonésie | Non |
+| IE | IRL | Irlande | Oui |
+| IN | IND | Inde | Non |
+| IT | ITA | Italie | Oui |
+| JP | JPN | Japon | Non |
+| KR | KOR | Corée du Sud | Non |
+| LT | LTU | Lituanie | Oui |
+| LU | LUX | Luxembourg | Oui |
+| LV | LVA | Lettonie | Oui |
+| MT | MLT | Malte | Oui |
+| MX | MEX | Mexique | Non |
+| NL | NLD | Pays-Bas | Oui |
+| NO | NOR | Norvège | Non |
+| PL | POL | Pologne | Oui |
+| PT | PRT | Portugal | Oui |
+| RO | ROU | Roumanie | Oui |
+| RU | RUS | Russie | Non |
+| SA | SAU | Arabie saoudite | Non |
+| SE | SWE | Suède | Oui |
+| SI | SVN | Slovénie | Oui |
+| SK | SVK | Slovaquie | Oui |
+| TR | TUR | Turquie | Non |
+| US | USA | États-Unis | Non |
+| ZA | ZAF | Afrique du Sud | Non |
+| AL | ALB | Albanie | Non |
+| ME | MNE | Monténégro | Non |
+| MK | MKD | Macédoine du Nord | Non |
+| RS | SRB | Serbie | Non |
+| FIGW1 | FIGW1 | Reste du monde | – |
+
+Les jeux de données `macro_fpt` et les facteurs d'impacts monétaires sont également diffusés pour des zones géographiques regroupant plusieurs pays, dont la valeur est obtenue en moyenne des pays de la zone, pondérée par le montant de l'agrégat ou de la production :
+
+| Code | Zone géographique | Pays composant la zone |
+| --- | --- | --- |
+| WLD | Monde | Ensemble des pays et du reste du monde (FIGW1) |
+| EUU | Union européenne | 27 États membres de l'Union européenne |
+
+### Codes de statut des valeurs
+
+La variable « flag » précise, le cas échéant, le statut de chaque valeur. Une valeur sans code est une valeur observée, sans particularité.
+
+| Code | Signification |
+| --- | --- |
+| z | Sans objet |
+| : | Valeur non disponible |
+| 0 | Zéro réel |
+| 0n | Valeur inférieure à la moitié du dernier chiffre affiché et supérieure à zéro |
+| b | Rupture de série |
+| c | Valeur confidentielle |
+| d | Définition différente (voir métadonnées) |
+| e | Valeur estimée |
+| f | Valeur prévisionnelle |
+| n | Valeur non significative |
+| p | Valeur provisoire |
+| u | Fiabilité faible |

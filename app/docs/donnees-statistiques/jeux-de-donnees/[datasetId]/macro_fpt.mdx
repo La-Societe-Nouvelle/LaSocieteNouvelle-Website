@@ -1,118 +1,150 @@
-## Empreintes des activités économiques (macro_fpt)
+## Empreintes macroéconomiques FIGARO
+
+### Résumé
+
+| Rubrique | Contenu |
+| --- | --- |
+| **Identifiants** | `macro_fpt` (`_a38`, `_a88`, `_a732`), `macro_fpt_trd` (`_a38`, `_a88`), `macro_fpt_tgt` (`_a38`, `_a88`), `macro_satellites_accounts` (`_trd`, `_tgt`) |
+| **Contenu** | Empreintes et impacts directs des activités économiques |
+| **Champ géographique** | Pays FIGARO et zones géographiques (France uniquement pour les séries objectifs et la nomenclature A\*732) |
+| **Nomenclatures** | A\*10, A\*21, A\*38, A\*64, A\*88 ; A\*732 (indicateur GHG uniquement) |
+| **Période** | 2010-2024 au plus, selon l'indicateur (séries observées) ; jusqu'à 2030 (séries tendancielles et objectifs) |
+| **Unité** | Unité par défaut de l'indicateur, par euro courant de l'agrégat |
+| **Producteur** | La Société Nouvelle |
+| **Mode d'élaboration** | Modélisation (modèle entrées-sorties multirégional FIGARO) |
+| **Licence** | Licence Ouverte / Open Licence 2.0 (Etalab) |
+| **Statut** | Disponible (comptes satellites : en cours de validation) |
 
 ### Présentation
 
-Le jeu de données **macro_fpt** regroupe les empreintes des activités économiques selon la nomenclature FIGARO (A*64).
+Les jeux de données « macro_fpt » fournissent l'empreinte sociale et environnementale des activités économiques, pour les douze indicateurs de l'[Empreinte Sociétale](/docs/donnees-statistiques/nomenclatures#indicateurs-de-l-empreinte-soci-tale). L'empreinte d'une activité mesure l'ensemble des impacts associés à sa production : les impacts directs, générés au sein même de l'activité, et les impacts indirects, générés en amont de la chaîne de valeur par les fournisseurs successifs (achats de biens et services et biens d'investissement), en France comme à l'étranger.
 
-Les empreintes sont disponibles pour les agrégats suivants : PRD (Production), GVA (Valeur ajoutée brute), IC (Consommations intermédiaires), NVA (Valeur ajoutée nette), CFC (Consommations de capital fixe)
+L'empreinte est établie sur le périmètre de chaque agrégat économique :
 
-Les dimensions extra-financières disponibles sont celles de l'Empreinte Sociétale.
+- pour la **production**, elle couvre les impacts directs de l'activité et les impacts indirects associés à ses consommations intermédiaires et à ses consommations de capital fixe ;
+- pour les **consommations intermédiaires** (respectivement **de capital fixe**), elle couvre les impacts indirects générés en amont des produits achetés ;
+- pour la **valeur ajoutée nette**, elle correspond aux impacts directs.
 
-La période d'observation couvre de 2010 à 2023, selon la dimension sociale ou environnementale.
+Les empreintes sont exprimées en intensité, c'est-à-dire rapportées à un euro de l'agrégat considéré. Elles sont diffusées sous la forme de séries observées, de séries tendancielles et de séries objectifs à l'horizon 2030. Il s'agit d'empreintes **macro-cohérentes**, adaptées à l'analyse des activités et des économies nationales. Pour comparer une entreprise à sa branche, les [données comparatives de l'Empreinte Sociétale](/docs/donnees-statistiques/jeux-de-donnees/ese_macro_ref) sont plus adaptées.
 
-Les empreintes sont exprimées en euro courant, et dans l'unité par défaut de l'indicateur.
+En complément, les jeux de données « macro_satellites_accounts » diffusent les comptes d'impacts directs (comptes satellites), par pays et par industrie FIGARO, à partir desquels les empreintes sont calculées.
 
----
-### Description de la table
+### Jeux de données
 
-Paramètres du jeu de données :
+| Identifiant | Séries | Nomenclature | Couverture géographique | Agrégats | Années |
+| --- | --- | --- | --- | --- | --- |
+| `macro_fpt` | Observées | A\*10, A\*21, A\*64 | Pays FIGARO, reste du monde et zones | PRD, IC, CFC, GVA, NVA | 2010-2024 au plus |
+| `macro_fpt_a38` | Observées | A\*38 | Pays FIGARO | PRD, IC, CFC, GVA, NVA | 2010-2024 au plus |
+| `macro_fpt_a88` | Observées | A\*88 | Pays FIGARO | PRD, IC, CFC, GVA, NVA | 2010-2024 au plus |
+| `macro_fpt_a732` | Observées | A\*732 | France | PRD, IC, GVA | Prix de 2022 |
+| `macro_fpt_trd` | Tendancielles | A\*10, A\*21, A\*64 | Pays FIGARO | PRD, IC, CFC, GVA, NVA | Jusqu'à 2030 |
+| `macro_fpt_trd_a38` | Tendancielles | A\*38 | Pays FIGARO | PRD, IC, CFC, GVA, NVA | Jusqu'à 2030 |
+| `macro_fpt_trd_a88` | Tendancielles | A\*88 | Pays FIGARO | PRD, IC, CFC, GVA, NVA | Jusqu'à 2030 |
+| `macro_fpt_tgt` | Objectifs | A\*10, A\*21, A\*64 | France | PRD, IC, CFC, GVA, NVA | Jusqu'à 2030 |
+| `macro_fpt_tgt_a38` | Objectifs | A\*38 | France | PRD, IC, CFC, GVA, NVA | Jusqu'à 2030 |
+| `macro_fpt_tgt_a88` | Objectifs | A\*88 | France | PRD, IC, CFC, GVA, NVA | Jusqu'à 2030 |
+| `macro_satellites_accounts` | Observées | A\*64 | Pays FIGARO | Impacts directs (volumes) | 2010-2024 au plus |
+| `macro_satellites_accounts_trd` | Tendancielles | A\*64 | Pays FIGARO | Impacts directs (volumes) | Jusqu'à 2030 |
+| `macro_satellites_accounts_tgt` | Objectifs | A\*64 | France | Impacts directs (volumes) | Jusqu'à 2030 |
 
-- **indic** : Code de l'indicateur au sein de l'Empreinte Sociétale
-- **year** : Année
-- **area** : Code du pays (ISO3) ou région du monde
-- **industry** : Code du secteur, selon la NACE Révision 2 (Codes A64, A21 et A10)
-- **aggregate** : Code de l'agrégat économique
+Les jeux de données « macro_satellites_accounts » sont en cours de validation.
 
-Autres colonnes :
+### Sources et méthode
 
-- **value** : Valeur observée
-- **flag** : Complément d'information relative à la valeur
-- **lastupdate** : Date de dernière mise à jour
+Les empreintes sont calculées à l'aide d'un modèle entrées-sorties multirégional étendu à l'environnement (EE-MRIO), en l'occurrence **FIGARO** (Eurostat, JRC) :
 
-### Contruction des données
+- les **comptes d'impacts directs** sont estimés pour chaque indicateur, par pays et par industrie FIGARO, à partir de statistiques publiques (cf. [sources des comptes d'impacts directs](/docs/donnees-statistiques/sources-impacts-directs)) ; les valeurs manquantes sont complétées par interpolation ou imputées par similarité avec des pays de structure proche ;
+- ces comptes sont associés aux **tableaux entrées-sorties FIGARO** d'Eurostat, retraités pour intégrer les consommations de capital fixe et projeter les tableaux jusqu'en 2030 ;
+- les **séries tendancielles** prolongent les intensités observées jusqu'en 2030 (simulations Monte Carlo et régressions, pondérées selon leur performance passée) ;
+- les **séries objectifs** relient, pour la France, la dernière observation à une cible issue des plans nationaux ou d'une préconisation de La Société Nouvelle (cf. [sources des objectifs](/docs/donnees-statistiques/sources-objectifs)) ; pour les autres pays, elles reprennent la série tendancielle.
 
-Les données sont construites à partir du modèle entrée-sortie multirégional FIGARO et des comptes d'impacts associés aux dimensions de l'Empreinte Sociétale.
+Le détail du calcul (matrice de Leontief, vecteurs d'intensité, empreintes par agrégat) est présenté dans la [méthodologie des empreintes](/docs/donnees-statistiques/methodologie). Les méthodes et les codes de calcul sont publiés en accès libre ([dépôt GitHub lsnmacrofootprint](https://github.com/La-Societe-Nouvelle/lsnmacrofootprint/)).
 
-**Méthodologie**
+#### Passage aux nomenclatures de diffusion
 
-La production des données s’opère en deux étapes:
-1. La première consiste à construire des *comptes d’impacts directs* également appelés *comptes satellites. 
-2. La seconde vise à calculer les *empreintes macroéconomiques* en combinant les données d’impacts directs avec celles du modèle FIGARO
+Les résultats, établis par industrie FIGARO (A\*64), sont déclinés selon les [nomenclatures d'activités](/docs/donnees-statistiques/nomenclatures#nomenclatures-d-activit-s) :
 
-**Comptes d'impacts**
+- **Regroupements A\*10 et A\*21, branches A\*38** : moyenne des empreintes des industries FIGARO qui les composent, pondérée par le montant de l'agrégat considéré (une activité dont le montant total est nul a une empreinte nulle) ;
+- **Divisions A\*88** : chaque division reprend l'empreinte de l'industrie FIGARO à laquelle elle est rattachée (cf. [table de passage](/docs/donnees-statistiques/nomenclatures#divisions-conomiques)) ; la division 99 est exclue ;
+- **Ensemble de l'économie** : une ligne `TOTAL` (moyenne pondérée de l'ensemble des industries) est ajoutée dans les jeux de données en A\*10, A\*21, A\*64 et A\*38 ; elle n'existe pas en A\*88 ;
+- **Zones géographiques** : dans le jeu de données `macro_fpt`, l'empreinte d'une zone (Monde, Union européenne) est la moyenne des pays qui la composent, pondérée par le montant de l'agrégat. Les autres jeux de données sont diffusés par pays uniquement ; le reste du monde (FIGW1) est exclu des jeux de données en A\*38 et A\*88.
 
-Les comptes d’impacts directs, aussi appelés comptes satellites, décrivent, pour chaque pays, chaque branche d’activité et chaque année, la valeur ou le volume observée ou estimée d’externalités directes mesurée pour un indicateur. Ils concernent par exemple les émissions directes, la consommation d’énergie ou un indicateur social associé aux effectifs. Ces comptes sont construits à partir de sources statistiques diverses (Eurostat, OCDE, Insee, etc.), propres à chaque indicateur, et sont harmonisés pour être exprimés dans la nomenclature utilisée au sein des tables FIGARO i.e. ventilation en 64 branches et 50 pays/régions du monde). Lorsque des valeurs sont manquantes ou atypiques, des traitements de nettoyage ou de remplacement peuvent être appliqués, afin d’obtenir des séries cohérentes et exploitables.
+La branche UZ (activités extraterritoriales) est exclue des lignes de branche en A\*38, mais reste comprise dans la ligne `TOTAL`.
 
-Pour les séries historiques, les impacts reprennent les données observées et reflètent ce que les sources statistiques permettent de mesurer sur les années passées.
+#### Désagrégation au niveau du code APE (A\*732)
 
-**Construction des empreintes**
+Les empreintes A\*732 (indicateur GHG, France) visent une précision proche du code APE. Elles combinent les empreintes FIGARO et quatre modèles entrées-sorties environnementaux nationaux plus détaillés : États-Unis (A\*398), Royaume-Uni (A\*104), Canada (A\*108) et Danemark (A\*117). Chaque modèle est étalonné sur la France ; les résultats sont ensuite rapprochés de la nomenclature française, en donnant plus de poids aux correspondances les plus fiables. Les estimations obtenues restent cohérentes avec les ordres de grandeur des empreintes FIGARO.
 
-Si les comptes d’impacts détaillent les externalités directes des différentes branches d’activité, ces dernières induisent également des impacts indirects en amont, liés à leurs consommations intermédiaires et à leurs consommations de capital fixe (immobilisations). 
+### Champ et couverture
 
-Pour prendre en compte ces impacts amont, l’approche mobilise les tables entrées-sorties FIGARO (Eurostat, JRC). Ces tables annuelles décrivent les flux économiques entre branches et pays : qui achète quoi à qui, pour produire quoi. C’est une photographie de l’économie, qui détaille les interactions des agents sur une période et un territoire donnés.  Elles permettent de construire une matrice dite de « Leontief » indiquant l’ensemble des productions nécessaires, directement et indirectement, pour satisfaire une demande ou produire une unité d’activité, pour chaque couple branche/pays. Cette méthodologie est normée et fait l’objet de nombreuses études académiques qui nourrissent nos analyses. 
+Les dimensions extra-financières disponibles sont les douze indicateurs de l'Empreinte Sociétale. Les séries objectifs couvrent les indicateurs GEQ, GHG, KNW, MAT, NRG, SOC, WAS et WAT ; la nomenclature A\*732 couvre l'indicateur GHG uniquement. D'autres dimensions sociales ou environnementales peuvent être produites sur demande.
 
-Pour chaque indicateur, on combine alors cette matrice avec un vecteur d’impact (exprimant pour chaque couple branche/pays, la quantité d’impact associée à une unité de production) pour obtenir une estimation des empreintes des activités : les impacts totaux induits dans l’économie pour produire une unité économique donnée.
+Les empreintes sont disponibles pour les cinq agrégats PRD, IC, CFC, GVA et NVA (cf. [agrégats économiques](/docs/donnees-statistiques/nomenclatures#agr-gats-conomiques)). La couverture géographique est celle des tableaux FIGARO : 49 pays et le reste du monde, ainsi que des zones géographiques (cf. [pays et zones](/docs/donnees-statistiques/nomenclatures#pays-et-zones-g-ographiques)).
 
-Les empreintes sont produites pour plusieurs agrégats économiques : la production, les consommations intermédiaires, la consommation de capital fixe, et la valeur ajoutée nette.
+Les séries observées couvrent au plus les années 2010 à 2024 ; la couverture effective varie selon l'indicateur (cf. [sources des comptes d'impacts directs](/docs/donnees-statistiques/sources-impacts-directs)). Les séries tendancielles et objectifs couvrent les années suivant la dernière observation, jusqu'à 2030.
 
-Enfin, les jeux de données sont structurés selon différentes nomenclatures d’activité pour faciliter leur exploitation :
--	A*64 – Nomenclature FIGARO
--	A*88 – Empreintes par division économique
--	A*38 – Empreintes par branche d’activité
+### Unités
 
-**Désagrégations sectorielles**
+Les empreintes sont exprimées par euro courant de l'agrégat économique, dans l'unité par défaut de l'indicateur : quantité d'impact par euro pour les intensités (ex. gCO2e/€, kJ/€, L/€), part en % pour les taux, valeur sans unité monétaire pour les indices. Les valeurs sont arrondies selon la précision par défaut de chaque indicateur. Les empreintes A\*732 sont exprimées aux prix de 2022.
 
-En complément, un travail de désagrégation sectorielle permet de passer des empreintes produites selon la nomenclature FIGARO (A\*64 activités) à des empreintes plus fines, pour être au plus proche du code APE (A\*732). 
+Les comptes d'impacts directs « macro_satellites_accounts » sont exprimés en volumes, dans l'unité propre à chaque compte (ex. tCO2e pour GHG, GJ pour NRG, tonnes pour MAT, WAS et HAZ, milliers de m³ pour WAT, millions d'euros pour les indicateurs de contribution).
 
-La méthode s’appuie sur plusieurs modèles entrées-sorties environnementaux nationaux (modèles EEIO) plus détaillés, tels que ceux du Royaume-Uni (A\*104), des États-Unis (A\*398), du Canada (A\*108) et du Danemark (A\*117). Pour chaque modèle, on étalonne les données avec la France, et on produit les empreintes des activités économiques, selon les mêmes principes présentés ci-avant. Les données obtenues sont ensuite combinées et rapprochées de la nomenclature française, en donnant plus de poids aux correspondances les plus fiables. 
+### Précautions d'utilisation
 
-Cette approche permet d’obtenir des estimations sectorielles plus fines, cohérentes avec les ordres de grandeur des empreintes obtenues via le modèle FIGARO.	
+- La couverture temporelle des observations varie selon l'indicateur.
+- Les séries tendancielles et objectifs sont des projections : elles décrivent respectivement la poursuite des tendances observées et une trajectoire compatible avec les objectifs nationaux, et n'ont pas valeur de prévision.
+- Les valeurs sont exprimées en euros courants : les évolutions d'intensité dans le temps intègrent l'effet de l'évolution des prix.
+- Les empreintes sont macro-cohérentes : les flux internes à une branche ne sont comptés qu'une fois. Elles ne sont pas directement comparables à l'empreinte d'une entreprise individuelle (cf. [données comparatives de l'Empreinte Sociétale](/docs/donnees-statistiques/jeux-de-donnees/ese_macro_ref)).
 
-### Sources de données utilisées
+### Mises à jour et révisions
 
-Sources de données utilisées :
+Les jeux de données sont recalculés intégralement à chaque mise à jour, notamment lors de la publication de nouveaux tableaux FIGARO ou de nouvelles données sources pour les comptes d'impacts directs. Les valeurs déjà diffusées, y compris pour les années anciennes, peuvent donc être révisées ; les séries tendancielles et objectifs sont réestimées à partir de la dernière observation disponible.
 
-- **MRIO FIGARO** - FIGARO (Eurostat)
-- **Comptes d'impacts relatifs à l'Empreinte Sociétale** - La Société Nouvelle
+### Dictionnaire des variables
 
----
+Les tables partagent une structure commune, en format long : chaque ligne correspond à une valeur pour une activité, un agrégat, un indicateur et une année. Sauf mention « facultatif », les variables sont toujours renseignées.
 
-### Paramètres de requête
+| Variable | Description | Type | Jeux de données |
+| --- | --- | --- | --- |
+| **country** | Code du pays (ISO 3 lettres) ou de la zone géographique | Texte (5) | `macro_fpt`, `macro_fpt_trd`, `macro_fpt_tgt`, `macro_satellites_accounts` (`_trd`, `_tgt`) |
+| **area** | Code du pays (ISO 3 lettres) | Texte (5) | Jeux de données en A\*38, A\*88 et A\*732 |
+| **industry** | Code de l'industrie FIGARO (A\*64) ou du regroupement (A\*10, A\*21), ou `TOTAL` | Texte (7) | `macro_fpt`, `macro_fpt_trd`, `macro_fpt_tgt`, `macro_satellites_accounts` (`_trd`, `_tgt`) |
+| **branch** | Code de la branche d'activités (A\*38), ou `TOTAL` | Texte (5) | `…_a38` |
+| **division** | Code de la division économique (A\*88) | Texte (2 à 5) | `…_a88` |
+| **code_ape** | Code APE – sous-classe de la NAF (A\*732) | Texte (6) | `macro_fpt_a732` |
+| **aggregate** | Code de l'agrégat économique (PRD, IC, CFC, GVA, NVA) | Texte (3) | Tous, sauf `macro_satellites_accounts` |
+| **indic** | Code de l'indicateur | Texte (3) | Tous |
+| **trend** | Identifiant de la série tendancielle | Texte | `macro_fpt_trd` (`_a38`, `_a88`), `macro_satellites_accounts_trd` |
+| **target** | Identifiant de l'objectif retenu | Texte | `macro_fpt_tgt` (`_a38`, `_a88`), `macro_satellites_accounts_tgt` |
+| **path** | Identifiant de la trajectoire (facultatif) | Texte (5) | `macro_fpt_tgt_a38`, `macro_fpt_tgt_a88` |
+| **year** | Année de référence | Texte (4) | Tous |
+| **currency** | Unité monétaire de référence (CPEUR : euros courants) | Texte | Tous |
+| **unit** | Unité du compte d'impacts directs (ex. tCO2e, GJ) | Texte | `macro_satellites_accounts` (`_trd`, `_tgt`) |
+| **value** | Valeur de l'indicateur (facultatif) | Numérique | Tous |
+| **flag** | Code de statut de la valeur (facultatif, cf. [codes de statut](/docs/donnees-statistiques/nomenclatures#codes-de-statut-des-valeurs)) | Texte (1) | Tous |
+| **lastupdate** | Date de dernière mise à jour (facultatif) | Date | Tous |
 
-**Endpoint de l’API :**  
+Dans les séries observées, une valeur non disponible est signalée par le code de statut « : ».
 
-[`https://api.sinese.fr/v2/macrodata/macro_fpt`](https://api.sinese.fr/v2/macrodata/macro_fpt)
+### Accès aux données
 
-**Authentification :** requête à authentifier avec un jeton d'accès (header `Authorization: Bearer <votre_token>`).
+Les jeux de données sont accessibles :
 
----
+- par l'**API SINESE**, sous leur identifiant (ex. `macro_fpt_a88`) : [documentation de l'API](https://api.sinese.fr/docs/) ;
+- par le package R **lsnstat** ;
+- en consultation dans le [Databrowser](/databrowser/datasets), à l'exception des comptes satellites.
 
-### Commentaires
+### Exemple d'utilisation
 
-Les données sont également disponibles en nomenclature A*38 (branche) A*88 (division).
+Le jeu de données `macro_fpt_a88` fournit, pour chaque division économique (A\*88), la quantité de gaz à effet de serre émise par euro de production (indicateur GHG, agrégat PRD), de 2010 à 2024. Le jeu de données `macro_fpt_tgt_a88` prolonge cette série jusqu'en 2030 selon la trajectoire compatible avec les budgets carbone de la Stratégie nationale bas-carbone.
 
-Jeux de données dérivés :
-- **macro_fpt_a38** : Empreintes macroéconomiques agrégées par branche (A*38)
-- **macro_fpt_a88** : Empreintes macroéconomiques étendues par division (A*88)
-- **macro_fpt_a732** : Empreintes macroéconomiques désagrégées par code APE (A*732)
+### Pour en savoir plus
 
----
+- [Méthodologie des empreintes](/docs/donnees-statistiques/methodologie)
+- [Sources des comptes d'impacts directs](/docs/donnees-statistiques/sources-impacts-directs)
+- [Sources des objectifs](/docs/donnees-statistiques/sources-objectifs)
+- [Nomenclatures et codes](/docs/donnees-statistiques/nomenclatures)
+- [Fiche « Données comparatives – Empreinte Sociétale »](/docs/donnees-statistiques/jeux-de-donnees/ese_macro_ref)
+- FIGARO – *Full International and Global Accounts for Research in input-Output analysis* (Eurostat, JRC)
 
-### Licence
-
-Les données sont diffusées sous **licence ouverte Etalab**.
-
----
-
-### Contact
-
-**Producteur des données :** La Société Nouvelle  
-
-Pour toute question : [formulaire de contact](https://lasocietenouvelle.org/contact)  
-Adresse mail : **contact@lasocietenouvelle.org**
-
----
-
-### Mise à jour
-
-Dernière mise à jour des métadonnées : **19/05/2026**
+**Producteur :** La Société Nouvelle – [formulaire de contact](https://lasocietenouvelle.org/contact) – contact@lasocietenouvelle.org

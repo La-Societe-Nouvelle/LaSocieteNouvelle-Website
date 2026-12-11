@@ -1,0 +1,86 @@
+## Facteurs d'impacts monétaires
+
+### Résumé
+
+| Rubrique | Contenu |
+| --- | --- |
+| **Identifiants** | `env_factors_a88`, `env_factors_ext_a88` |
+| **Contenu** | Facteurs d'impacts environnementaux par euro de dépense |
+| **Champ géographique** | 49 pays FIGARO, reste du monde et zones géographiques |
+| **Nomenclature** | A\*88 (divisions économiques) |
+| **Période** | 2010-2024 (observées), 2025 (prolongées) |
+| **Unité** | Unité de l'indicateur par euro d'achat |
+| **Producteur** | La Société Nouvelle |
+| **Mode d'élaboration** | Modélisation (modèle entrées-sorties multirégional FIGARO, convention micro-cohérente) |
+| **Licence** | Licence Ouverte / Open Licence 2.0 (Etalab) |
+| **Statut** | Disponible |
+
+### Présentation
+
+Les jeux de données « env_factors » regroupent des facteurs d'impacts monétaires, c'est-à-dire des facteurs d'impacts environnementaux exprimés par euro de dépense, par division économique (A\*88) et par zone géographique (pays ou regroupement de pays). Ils permettent d'estimer les impacts environnementaux associés à des achats à partir de leurs montants, de l'activité et de la localisation du fournisseur, lorsque les données physiques (quantités, consommations) ne sont pas disponibles.
+
+### Sources et méthode
+
+Les facteurs sont issus de la même chaîne de production que les [empreintes macroéconomiques](/docs/donnees-statistiques/jeux-de-donnees/macro_fpt) (comptes d'impacts directs, modèle entrées-sorties multirégional FIGARO), dans leur version micro-cohérente (cf. fiche [Données comparatives – Empreinte Sociétale](/docs/donnees-statistiques/jeux-de-donnees/ese_macro_ref)). Chaque facteur correspond à l'empreinte micro-cohérente de la production de la branche : impacts directs et indirects de la chaîne de valeur amont, par euro de production. Il s'applique à un euro d'achat hors taxes auprès de cette branche.
+
+Pour chaque année de 2010 à 2025, une année sans observation reprend la valeur de l'année observée la plus proche, actualisée par le rapport des indices de prix de production. Chaque division A\*88 reprend le facteur de l'industrie FIGARO à laquelle elle est rattachée (cf. [table de passage](/docs/donnees-statistiques/nomenclatures#divisions-conomiques)) ; les facteurs par zone géographique sont obtenus en moyenne des pays de la zone, pondérée par la production. Chaque facteur est accompagné d'une incertitude par défaut.
+
+### Champ et couverture
+
+Les dimensions disponibles sont les six dimensions environnementales de l'Empreinte Sociétale : GHG, NRG, WAT, MAT, WAS et HAZ.
+
+Les facteurs sont disponibles pour les divisions économiques de la nomenclature A\*88 (division 99 exclue) et pour les 49 pays des tableaux FIGARO, le reste du monde et des zones géographiques regroupant plusieurs pays (cf. [pays et zones](/docs/donnees-statistiques/nomenclatures#pays-et-zones-g-ographiques)).
+
+Les facteurs couvrent les années 2010 à 2024 (`env_factors_a88`) ; le jeu de données `env_factors_ext_a88` étend l'ensemble des séries à 2025, en actualisant les dernières valeurs observées. La couverture effective des observations varie selon l'indicateur.
+
+### Unités
+
+Les facteurs sont exprimés dans l'unité par défaut de l'indicateur, par euro courant d'achat hors taxes (ex. gCO2e/€, kJ/€, L/€, g/€). L'incertitude associée à chaque facteur est exprimée en % de la valeur.
+
+### Précautions d'utilisation
+
+- Les facteurs sont des moyennes sectorielles : ils fournissent une estimation par défaut des impacts associés à une dépense auprès d'un acteur d'un secteur économique, et peuvent ne pas être représentatifs des produits véritablement achetés.
+- Les facteurs s'appliquent à des montants hors taxes, exprimés en euros courants de la même année ; l'application à des dépenses d'une autre année suppose d'actualiser les montants.
+- Les facteurs intègrent la chaîne de valeur amont du fournisseur : leur somme avec des impacts mesurés par ailleurs pour les mêmes achats conduirait à des doubles comptes.
+- Les valeurs prolongées (`_ext`) sont des estimations, et non des observations.
+
+### Mises à jour et révisions
+
+Les jeux de données sont recalculés intégralement à chaque mise à jour des empreintes dont ils sont issus. Les valeurs déjà diffusées peuvent donc être révisées.
+
+### Dictionnaire des variables
+
+La table est au format long : chaque ligne correspond à un facteur pour un indicateur, une activité, une zone et une année. Sauf mention « facultatif », les variables sont toujours renseignées.
+
+| Variable | Description | Type | Jeux de données |
+| --- | --- | --- | --- |
+| **env_impact** | Code de l'indicateur d'impact | Texte | Tous |
+| **activity** | Code de l'activité : division économique A\*88 | Texte (10) | Tous |
+| **area** | Code du pays ou de la zone géographique | Texte (5) | Tous |
+| **year** | Année de référence | Texte (4) | Tous |
+| **value** | Valeur du facteur d'impact (facultatif) | Numérique | Tous |
+| **uncertainty** | Incertitude associée au facteur, en % (facultatif) | Entier | Tous |
+| **source** | Source de la valeur (facultatif) | Texte | Tous |
+| **description** | Libellé (facultatif) | Texte | Tous |
+| **info** | Informations complémentaires (facultatif) | Texte | Tous |
+| **lastupdate** | Date de dernière mise à jour (facultatif) | Date | Tous |
+
+### Accès aux données
+
+Les jeux de données sont accessibles :
+
+- par l'**API SINESE**, sous leur identifiant (ex. `env_factors_ext_a88`) : [documentation de l'API](https://api.sinese.fr/docs/) ;
+- par le package R **lsnstat**.
+
+### Exemple d'utilisation
+
+Le jeu de données `env_factors_ext_a88` fournit, pour chaque division économique (A\*88), la quantité de gaz à effet de serre émise par euro d'achat, de 2010 à 2025. Appliqué au montant des achats réalisés auprès d'un fournisseur de transport routier (division 49), il permet d'estimer les émissions associées à cette dépense.
+
+### Pour en savoir plus
+
+- [Fiche « Empreintes macroéconomiques FIGARO »](/docs/donnees-statistiques/jeux-de-donnees/macro_fpt)
+- [Fiche « Données comparatives – Empreinte Sociétale »](/docs/donnees-statistiques/jeux-de-donnees/ese_macro_ref)
+- [Méthodologie des empreintes](/docs/donnees-statistiques/methodologie)
+- [Nomenclatures et codes](/docs/donnees-statistiques/nomenclatures)
+
+**Producteur :** La Société Nouvelle – [formulaire de contact](https://lasocietenouvelle.org/contact) – contact@lasocietenouvelle.org

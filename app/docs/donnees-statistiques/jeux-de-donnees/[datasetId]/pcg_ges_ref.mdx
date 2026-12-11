@@ -1,0 +1,80 @@
+## Données comparatives – Alignement PCG
+
+### Résumé
+
+| Rubrique | Contenu |
+| --- | --- |
+| **Identifiants** | `pcg_ges_ref_a_a88`, `pcg_ges_ref_a_ext_a88` |
+| **Contenu** | Émissions de gaz à effet de serre par groupe de comptes du Plan comptable général |
+| **Champ géographique** | France |
+| **Nomenclature** | A\*88 (divisions économiques) |
+| **Période** | 2010-2024 (observées), 2025 (prolongées) |
+| **Unité** | gCO2e par euro de dépense |
+| **Producteur** | La Société Nouvelle |
+| **Mode d'élaboration** | Exploitation de données comptables anonymisées, combinées aux valeurs de référence de l'Empreinte Sociétale |
+| **Licence** | Licence Ouverte / Open Licence 2.0 (Etalab) |
+| **Statut** | Disponible prochainement |
+
+### Présentation
+
+Les jeux de données « pcg_ges_ref » (disponibles prochainement) fournissent, pour la France et pour chaque division économique (A\*88), une ventilation des émissions de gaz à effet de serre selon les groupes de comptes du Plan comptable général (PCG) : achats de marchandises et de matières, autres achats et charges externes, dotations aux amortissements, etc.
+
+Ces données permettent de rapprocher l'empreinte carbone d'une entreprise de la structure de ses comptes, et de comparer, poste par poste, les émissions associées aux charges comptabilisées avec celles observées en moyenne dans son secteur d'activité, notamment dans le cadre de la mise en œuvre d'une comptabilité carbone collaborative ou de l'intégration des données carbone du répertoire SINESE dans le processus de facturation électronique.
+
+### Sources et méthode
+
+La ventilation des émissions entre groupes de comptes s'appuie sur des rapports statistiques anonymisés, collectés grâce à la participation de cabinets d'expertise comptable partenaires, qui décrivent la structure des charges des entreprises par division économique.
+
+Cette structure est combinée aux valeurs de référence micro-cohérentes de l'Empreinte Sociétale pour l'indicateur GHG (cf. fiche [Données comparatives – Empreinte Sociétale](/docs/donnees-statistiques/jeux-de-donnees/ese_macro_ref)) : les émissions associées aux consommations intermédiaires et aux consommations de capital fixe sont réparties entre les groupes de comptes de charges du PCG auxquels se rattachent les achats correspondants. Elles couvrent l'empreinte des dépenses, c'est-à-dire les émissions directes des fournisseurs et celles de leur propre chaîne de valeur amont.
+
+Le jeu de données `pcg_ges_ref_a_ext_a88` prolonge les séries jusqu'à 2025 par actualisation des dernières valeurs observées, selon la même méthode que les valeurs de référence de l'Empreinte Sociétale.
+
+### Champ et couverture
+
+La dimension couverte est l'indicateur GHG (intensité d'émission de gaz à effet de serre). Les valeurs sont disponibles pour la France, pour les divisions économiques de la nomenclature A\*88 et pour les groupes de comptes de charges du PCG. Les séries observées couvrent au plus les années 2010 à 2024 ; le jeu de données `pcg_ges_ref_a_ext_a88` couvre les années 2010 à 2025.
+
+### Unités
+
+Les émissions sont exprimées en gCO2e par euro courant de dépense du groupe de comptes.
+
+### Précautions d'utilisation
+
+- Les valeurs sont des moyennes sectorielles, qui peuvent ne pas être représentatives des activités ou de la situation propre d'une entreprise : un écart à la valeur de référence ne traduit donc pas nécessairement une moins bonne performance.
+- La ventilation par groupe de comptes repose sur un échantillon d'entreprises dont les données sont collectées auprès des cabinets partenaires : sa représentativité peut être limitée pour les divisions comptant peu d'entreprises dans l'échantillon.
+- Les valeurs prolongées (`_ext`) sont des estimations, et non des observations ; les comparaisons doivent porter sur la même année.
+
+### Mises à jour et révisions
+
+Les jeux de données seront recalculés à chaque mise à jour des valeurs de référence de l'Empreinte Sociétale et à chaque enrichissement de l'échantillon de données comptables. Les valeurs déjà diffusées pourront donc être révisées.
+
+### Dictionnaire des variables
+
+La table est au format long : chaque ligne correspond à une valeur pour une division, un groupe de comptes, un indicateur et une année. Sauf mention « facultatif », les variables sont toujours renseignées.
+
+| Variable | Description | Type | Jeux de données |
+| --- | --- | --- | --- |
+| **area** | Code de la zone géographique (FRA) | Texte (5) | Tous |
+| **division** | Code de la division économique (A\*88) | Texte (2) | Tous |
+| **account** | Code du groupe de comptes du PCG (ex. 60, 61, 62, 68) | Texte | Tous |
+| **indic** | Code de l'indicateur (GHG) | Texte (3) | Tous |
+| **year** | Année de référence | Texte (4) | Tous |
+| **currency** | Unité monétaire de référence (CPEUR : euros courants) | Texte | Tous |
+| **value** | Émissions par euro de dépense du groupe de comptes (facultatif) | Numérique | Tous |
+| **flag** | Code de statut de la valeur (facultatif, cf. [codes de statut](/docs/donnees-statistiques/nomenclatures#codes-de-statut-des-valeurs)) | Texte (1) | Tous |
+| **lastupdate** | Date de dernière mise à jour (facultatif) | Date | Tous |
+
+### Accès aux données
+
+Les jeux de données seront accessibles par l'**API SINESE**, sous leur identifiant, dès leur mise en diffusion : [documentation de l'API](https://api.sinese.fr/docs/).
+
+### Exemple d'utilisation
+
+Le jeu de données `pcg_ges_ref_a_ext_a88` fournira, pour chaque division économique (A\*88), les émissions de gaz à effet de serre associées à chaque groupe de comptes (ex. comptes 60 – Achats, comptes 61/62 – Autres charges externes), de 2010 à 2025.
+
+### Pour en savoir plus
+
+- [Fiche « Données comparatives – Empreinte Sociétale »](/docs/donnees-statistiques/jeux-de-donnees/ese_macro_ref)
+- [Nomenclatures et codes](/docs/donnees-statistiques/nomenclatures)
+- [Catalogue des jeux de données](/docs/donnees-statistiques/catalogue)
+
+**Producteur :** La Société Nouvelle – [formulaire de contact](https://lasocietenouvelle.org/contact) – contact@lasocietenouvelle.org

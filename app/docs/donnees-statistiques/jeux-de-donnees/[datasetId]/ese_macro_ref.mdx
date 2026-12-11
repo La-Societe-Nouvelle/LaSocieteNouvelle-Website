@@ -1,0 +1,117 @@
+## Données comparatives – Empreinte Sociétale
+
+### Résumé
+
+| Rubrique | Contenu |
+| --- | --- |
+| **Identifiants** | `ese_macro_ref_a_a88`, `ese_macro_ref_a_ext_a88`, `ese_macro_ref_trd_a_a88`, `ese_macro_ref_tgt_a_a88` |
+| **Contenu** | Valeurs de référence sectorielles pour l'Empreinte Sociétale des Entreprises |
+| **Champ géographique** | France |
+| **Nomenclature** | A\*88 (divisions économiques) |
+| **Période** | 2010-2024 (observées), 2025 (prolongées), 2026-2030 (tendances et objectifs) |
+| **Unité** | Unité de l'indicateur par euro de production (euro courant) |
+| **Producteur** | La Société Nouvelle |
+| **Mode d'élaboration** | Modélisation (modèle entrées-sorties multirégional FIGARO, convention micro-cohérente) |
+| **Licence** | Licence Ouverte / Open Licence 2.0 (Etalab) |
+| **Statut** | Disponible |
+
+### Présentation
+
+Les jeux de données « ese_macro_ref » fournissent des valeurs de référence sectorielles pour l'Empreinte Sociétale des Entreprises (ESE) : pour la France et pour chaque division économique (A\*88), une valeur de référence par indicateur, directement rattachable à une entreprise via son code APE.
+
+Ces valeurs sont destinées à la comparaison : elles permettent de situer les résultats d'une entreprise au regard de la valeur moyenne de sa branche d'activité, de suivre leur évolution et, à l'aide des séries tendancielles et objectifs, de les mettre en perspective avec la trajectoire attendue du secteur.
+
+Les valeurs reposent sur des empreintes **micro-cohérentes**, qui adoptent le point de vue d'une entreprise individuelle, et sont toutes exprimées **par euro de production**, quel que soit l'agrégat considéré. L'agrégat définit ici le périmètre des impacts pris en compte : impacts directs de l'entreprise (NVA), impacts associés à ses consommations intermédiaires (IC) ou à ses consommations de capital fixe (CFC), ou ensemble de ces impacts (PRD). Les valeurs sont ainsi directement comparables à l'Empreinte Sociétale d'une entreprise rapportée à sa production.
+
+### Jeux de données
+
+| Identifiant | Séries | Années |
+| --- | --- | --- |
+| `ese_macro_ref_a_a88` | Observées | 2010-2024 au plus, selon l'indicateur |
+| `ese_macro_ref_a_ext_a88` | Observées et prolongées | De la première observation de chaque série jusqu'à 2025 |
+| `ese_macro_ref_trd_a_a88` | Tendancielles | Années suivant la dernière observation, jusqu'à 2030 |
+| `ese_macro_ref_tgt_a_a88` | Objectifs | Années suivant la dernière observation, jusqu'à 2030 |
+
+### Sources et méthode
+
+Les valeurs de référence sont issues de la même chaîne de production que les [empreintes macroéconomiques](/docs/donnees-statistiques/jeux-de-donnees/macro_fpt) : mêmes comptes d'impacts directs, même modèle entrées-sorties multirégional FIGARO, mêmes méthodes de projection pour les séries tendancielles et objectifs. Elles s'en distinguent sur deux points.
+
+**Convention micro-cohérente.** Les achats d'une entreprise auprès de sa propre branche portent l'empreinte complète de celle-ci, alors que les empreintes macro-cohérentes ne comptent les flux internes à une branche qu'une seule fois.
+
+**Expression par euro de production.** La valeur de chaque agrégat est rapportée à la production, et non au montant de l'agrégat. Pour une industrie et une année données :
+
+> valeur de référence = empreinte de l'agrégat × montant de l'agrégat / montant de la production
+
+La valeur de l'agrégat IC correspond ainsi aux impacts des consommations intermédiaires par euro de production ; la somme des valeurs IC, CFC et NVA est égale à la valeur PRD. Les indicateurs de type indice (IDR, GEQ) sont repris tels quels, sans conversion. Lorsque la production de l'industrie est nulle ou négative, l'empreinte est reprise sans conversion.
+
+Les valeurs sont établies pour la France ; chaque division A\*88 reprend la valeur de l'industrie FIGARO à laquelle elle est rattachée (cf. [table de passage](/docs/donnees-statistiques/nomenclatures#divisions-conomiques)) ; la division 99 est exclue.
+
+#### Prolongation jusqu'à 2025
+
+Le jeu de données `ese_macro_ref_a_ext_a88` repart des séries observées. Chaque série (division, agrégat, indicateur) est complétée de sa première observation jusqu'à 2025 : les années observées sont conservées, et chaque année manquante (y compris entre deux observations) reprend la dernière valeur observée antérieure, actualisée par le rapport des indices de prix de production de l'industrie :
+
+> valeur actualisée = valeur observée × indice de prix de l'année observée / indice de prix de l'année complétée
+
+Les indices IDR et GEQ ne sont pas actualisés. En l'absence d'indice de prix exploitable, la valeur observée est reprise sans actualisation. Aucune année antérieure à la première observation n'est ajoutée.
+
+### Champ et couverture
+
+Les dimensions extra-financières disponibles sont les douze indicateurs de l'[Empreinte Sociétale](/docs/donnees-statistiques/nomenclatures#indicateurs-de-l-empreinte-soci-tale) ; les séries objectifs couvrent les indicateurs GEQ, GHG, KNW, MAT, NRG, SOC, WAS et WAT. D'autres dimensions sociales ou environnementales peuvent être produites sur demande.
+
+Les valeurs sont disponibles pour la France, pour les 87 divisions économiques de la nomenclature A\*88 (division 99 exclue), et pour les cinq périmètres PRD, IC, CFC, GVA et NVA (cf. [agrégats économiques](/docs/donnees-statistiques/nomenclatures#agr-gats-conomiques)).
+
+### Unités
+
+Les valeurs sont exprimées par euro de production (euro courant), dans l'unité par défaut de l'indicateur : quantité d'impact par euro de production pour les intensités (ex. gCO2e/€), part de la production en % pour les taux, valeur sans unité monétaire pour les indices. Les valeurs sont arrondies selon la précision par défaut de chaque indicateur.
+
+### Précautions d'utilisation
+
+- Les valeurs de référence sont des moyennes sectorielles, qui peuvent ne pas être représentatives des activités ou de la situation propre d'une entreprise : un écart à la valeur de référence ne traduit donc pas nécessairement une moins bonne performance.
+- Les comparaisons avec une entreprise doivent porter sur le même périmètre (agrégat) et la même année ; les valeurs étant exprimées en euros courants, les évolutions dans le temps intègrent l'effet de l'évolution des prix.
+- Les valeurs prolongées (`ese_macro_ref_a_ext_a88`) sont des estimations, et non des observations.
+- Les séries tendancielles et objectifs sont des projections et n'ont pas valeur de prévision.
+
+### Mises à jour et révisions
+
+Les jeux de données sont recalculés intégralement à chaque mise à jour des empreintes macroéconomiques dont ils sont issus. Les valeurs déjà diffusées peuvent donc être révisées ; la version prolongée (`ese_macro_ref_a_ext_a88`) est reconstruite à partir de la nouvelle version des séries observées.
+
+### Dictionnaire des variables
+
+Les tables partagent une structure commune, en format long : chaque ligne correspond à une valeur pour une division, un agrégat, un indicateur et une année. Sauf mention « facultatif », les variables sont toujours renseignées.
+
+| Variable | Description | Type | Jeux de données |
+| --- | --- | --- | --- |
+| **area** | Code de la zone géographique (FRA) | Texte (5) | Tous |
+| **division** | Code de la division économique (A\*88) | Texte (2) | Tous |
+| **aggregate** | Code de l'agrégat économique (PRD, IC, CFC, GVA, NVA) | Texte (3) | Tous |
+| **indic** | Code de l'indicateur | Texte (3) | Tous |
+| **trend** | Identifiant de la série tendancielle | Texte | `ese_macro_ref_trd_a_a88` |
+| **target** | Identifiant de l'objectif retenu | Texte | `ese_macro_ref_tgt_a_a88` |
+| **path** | Identifiant de la trajectoire (facultatif) | Texte (5) | `ese_macro_ref_tgt_a_a88` |
+| **year** | Année de référence | Texte (4) | Tous |
+| **currency** | Unité monétaire de référence (CPEUR : euros courants) | Texte | Tous |
+| **value** | Valeur de référence (facultatif) | Numérique | Tous |
+| **flag** | Code de statut de la valeur (facultatif, cf. [codes de statut](/docs/donnees-statistiques/nomenclatures#codes-de-statut-des-valeurs)) | Texte (1) | Tous |
+| **lastupdate** | Date de dernière mise à jour (facultatif) | Date | Tous |
+
+Une valeur non disponible est signalée par le code de statut « : ».
+
+### Accès aux données
+
+Les jeux de données sont accessibles :
+
+- par l'**API SINESE**, sous leur identifiant (ex. `ese_macro_ref_a_ext_a88`) : [documentation de l'API](https://api.sinese.fr/docs/) ;
+- par le package R **lsnstat**.
+
+### Exemple d'utilisation
+
+Le jeu de données `ese_macro_ref_a_ext_a88` fournit, pour chaque division économique (A\*88), une valeur de référence de la quantité de gaz à effet de serre émise par euro de production, de 2010 à 2025, sur le périmètre de la production (PRD) ou d'un sous-agrégat (consommations intermédiaires, valeur ajoutée nette, etc.). Une entreprise de la division 49 (transports terrestres) peut ainsi comparer son intensité d'émission de 2025 à la valeur de référence de sa division pour la même année et le même périmètre.
+
+### Pour en savoir plus
+
+- [Fiche « Empreintes macroéconomiques FIGARO »](/docs/donnees-statistiques/jeux-de-donnees/macro_fpt)
+- [Méthodologie des empreintes](/docs/donnees-statistiques/methodologie)
+- [Sources des objectifs](/docs/donnees-statistiques/sources-objectifs)
+- [Nomenclatures et codes](/docs/donnees-statistiques/nomenclatures)
+
+**Producteur :** La Société Nouvelle – [formulaire de contact](https://lasocietenouvelle.org/contact) – contact@lasocietenouvelle.org

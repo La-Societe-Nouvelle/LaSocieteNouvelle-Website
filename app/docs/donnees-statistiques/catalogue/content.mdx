@@ -1,0 +1,93 @@
+export const DatabrowserLink = ({ id }) => (
+  <a
+    href={`/databrowser/dataset/${id}`}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="docs-catalogue-link"
+    title={`Consulter ${id} dans le Databrowser`}
+    aria-label={`Consulter ${id} dans le Databrowser (nouvel onglet)`}
+  >
+    <i className="bi bi-table" aria-hidden="true"></i>
+    <i className="bi bi-box-arrow-up-right ms-1" aria-hidden="true"></i>
+  </a>
+);
+
+## Catalogue des jeux de données
+
+Le catalogue recense l'ensemble des jeux de données statistiques diffusés par le répertoire SINESE. Chaque jeu de données est désigné par un identifiant unique, utilisé dans les requêtes à l'API. Les jeux de données consultables en ligne s'ouvrent dans le Databrowser depuis l'icône <i className="bi bi-table" aria-hidden="true"></i> de la colonne « Databrowser ».
+
+<div className="docs-catalogue">
+
+### Empreintes macroéconomiques FIGARO
+
+Empreintes sociales et environnementales des activités économiques, calculées à partir du modèle entrées-sorties multirégional FIGARO, pour les pays FIGARO et des zones géographiques. Les empreintes sont diffusées en séries observées, tendancielles et objectifs à l'horizon 2030, selon plusieurs niveaux de nomenclature d'activités. Les comptes satellites diffusent les impacts directs à partir desquels les empreintes sont calculées. » [Fiche descriptive](/docs/donnees-statistiques/jeux-de-donnees/macro_fpt)
+
+| Identifiant | Description | Statut | Databrowser |
+| --- | --- | --- | --- |
+| `macro_fpt` | Empreintes macroéconomiques (observées), nomenclatures A\*10, A\*21, A\*64 | Disponible | <DatabrowserLink id="macro_fpt" /> |
+| `macro_fpt_a38` | Empreintes macroéconomiques (observées), nomenclature A\*38 | Disponible | <DatabrowserLink id="macro_fpt_a38" /> |
+| `macro_fpt_a88` | Empreintes macroéconomiques (observées), nomenclature A\*88 | Disponible | <DatabrowserLink id="macro_fpt_a88" /> |
+| `macro_fpt_a732` | Empreintes macroéconomiques (observées), nomenclature A\*732 | Disponible | <DatabrowserLink id="macro_fpt_a732" /> |
+| `macro_fpt_trd` | Empreintes macroéconomiques (tendances), nomenclatures A\*10, A\*21, A\*64 | Disponible | <DatabrowserLink id="macro_fpt_trd" /> |
+| `macro_fpt_trd_a38` | Empreintes macroéconomiques (tendances), nomenclature A\*38 | Disponible | <DatabrowserLink id="macro_fpt_trd_a38" /> |
+| `macro_fpt_trd_a88` | Empreintes macroéconomiques (tendances), nomenclature A\*88 | Disponible | <DatabrowserLink id="macro_fpt_trd_a88" /> |
+| `macro_fpt_tgt` | Empreintes macroéconomiques (objectifs), nomenclatures A\*10, A\*21, A\*64 | Disponible | <DatabrowserLink id="macro_fpt_tgt" /> |
+| `macro_fpt_tgt_a38` | Empreintes macroéconomiques (objectifs), nomenclature A\*38 | Disponible | <DatabrowserLink id="macro_fpt_tgt_a38" /> |
+| `macro_fpt_tgt_a88` | Empreintes macroéconomiques (objectifs), nomenclature A\*88 | Disponible | <DatabrowserLink id="macro_fpt_tgt_a88" /> |
+| `macro_satellites_accounts` | Comptes satellites d'impacts directs (observés), nomenclature A\*64 | En cours de validation | – |
+| `macro_satellites_accounts_trd` | Comptes satellites d'impacts directs (tendances), nomenclature A\*64 | En cours de validation | – |
+| `macro_satellites_accounts_tgt` | Comptes satellites d'impacts directs (objectifs), nomenclature A\*64 | En cours de validation | – |
+
+### Données comparatives – Empreinte Sociétale
+
+Valeurs de référence de l'Empreinte Sociétale pour la France, par division économique (A\*88), directement rattachables à une entreprise via son code APE. Établies selon une convention micro-cohérente et exprimées par euro de production, elles se comparent aux résultats d'une entreprise sur le même périmètre. » [Fiche descriptive](/docs/donnees-statistiques/jeux-de-donnees/ese_macro_ref)
+
+| Identifiant | Description | Statut | Databrowser |
+| --- | --- | --- | --- |
+| `ese_macro_ref_a_a88` | Empreintes sociétales comparatives (observées) | Disponible | – |
+| `ese_macro_ref_a_ext_a88` | Empreintes sociétales comparatives, prolongées jusqu'à 2025 | Disponible | – |
+| `ese_macro_ref_trd_a_a88` | Empreintes sociétales comparatives (tendances), de 2026 à 2030 | Disponible | – |
+| `ese_macro_ref_tgt_a_a88` | Empreintes sociétales comparatives (objectifs), de 2026 à 2030 | Disponible | – |
+
+### Données comparatives – Norme VS
+
+Valeurs de référence sectorielles pour les métriques de la norme volontaire de reporting de durabilité des PME (norme VS, ex-VSME), pour la France et par division économique (A\*88). Elles résultent de la compilation et du retraitement de statistiques publiques (Eurostat, OCDE, Insee, Assurance maladie). » [Fiche descriptive](/docs/donnees-statistiques/jeux-de-donnees/csrd_vs_cps_ref)
+
+| Identifiant | Description | Statut | Databrowser |
+| --- | --- | --- | --- |
+| `csrd_vs_cps_ref_a_a88` | Données comparatives pour les métriques de la norme VS, issues de statistiques publiques | Disponible | – |
+| `csrd_vs_cps_ref_a_ext_a88` | Données comparatives pour les métriques de la norme VS, prolongées jusqu'à 2025 | Disponible | – |
+
+### Données comparatives – Alignement PCG
+
+Répartition des émissions de gaz à effet de serre associées aux achats selon les groupes de comptes de charges du Plan comptable général, pour la France et par division économique (A\*88). Elles permettent de comparer, poste par poste, les émissions liées aux achats d'une entreprise à celles de son secteur. » [Fiche descriptive](/docs/donnees-statistiques/jeux-de-donnees/pcg_ges_ref)
+
+| Identifiant | Description | Statut | Databrowser |
+| --- | --- | --- | --- |
+| `pcg_ges_ref_a_a88` | Émissions de GES par groupe de comptes | Disponible prochainement | – |
+| `pcg_ges_ref_a_ext_a88` | Émissions de GES par groupe de comptes, prolongées jusqu'à 2025 | Disponible prochainement | – |
+
+### Facteurs d'impacts monétaires
+
+Facteurs d'impacts environnementaux par euro de dépense, par division économique (A\*88) et par pays ou zone géographique. Ils permettent d'estimer les impacts associés à des achats à partir de leurs montants, lorsque des données physiques ne sont pas disponibles. » [Fiche descriptive](/docs/donnees-statistiques/jeux-de-donnees/env_factors)
+
+| Identifiant | Description | Statut | Databrowser |
+| --- | --- | --- | --- |
+| `env_factors_a88` | Facteurs d'impacts monétaires, nomenclature A\*88 | Disponible | – |
+| `env_factors_ext_a88` | Facteurs d'impacts monétaires, prolongés jusqu'à 2025 | Disponible | – |
+
+</div>
+
+### Construction des identifiants
+
+Les identifiants sont construits à partir d'un radical décrivant le contenu, complété de suffixes normalisés :
+
+| Élément | Signification |
+| --- | --- |
+| `macro_fpt` | Empreintes macroéconomiques des activités |
+| `macro_satellites_accounts` | Comptes satellites d'impacts directs |
+| `…_ref` | Valeurs de référence comparatives, rattachables à une entreprise |
+| `…_trd` | Séries tendancielles |
+| `…_tgt` | Séries objectifs (trajectoires cibles) |
+| `…_ext` | Séries prolongées jusqu'à 2025 |
+| `…_a38`, `…_a88`, `…_a732` | Niveau de nomenclature d'activités (sans suffixe : A\*64 pour les empreintes macroéconomiques) |

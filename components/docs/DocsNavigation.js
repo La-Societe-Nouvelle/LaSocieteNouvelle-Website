@@ -22,13 +22,22 @@ export default function DocsNavigation({ links = [], title }) {
       <div className="sidebar-title">{title}</div>
       <Nav className="flex-column">
         {links.map((link, index) => {
+          // Intertitre de groupe (sans lien)
+          if (link.heading) {
+            return (
+              <div key={index} className="docs-navigation-heading">
+                {link.heading}
+              </div>
+            );
+          }
+
           const isActive = pathname === link.href;
 
           return (
             <Link
               key={index}
               href={link.href}
-              className={`docs-navigation-link`}
+              className={`docs-navigation-link${isActive ? ' active' : ''}`}
             >
               {link.title}
             </Link>
