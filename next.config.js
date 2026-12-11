@@ -72,19 +72,19 @@ module.exports = async () => {
   ])
 
   /* --- Création du wrapper MDX --- */
+  // @next/mdx transmet `options` tel quel au loader MDX : les plugins se déclarent
+  // directement ici (et non dans `mdxOptions`, format propre à next-mdx-remote).
   const withMDX = createMDX({
     options: {
-      mdxOptions: {
-        remarkPlugins: [remarkMath, remarkGfm],
-        rehypePlugins: [
-          [rehypeKatex, {
-            strict: false,
-            trust: true,
-            throwOnError: false,
-            output: 'html',
-          }],
-        ],
-      },
+      remarkPlugins: [remarkMath, remarkGfm],
+      rehypePlugins: [
+        [rehypeKatex, {
+          strict: false,
+          trust: true,
+          throwOnError: false,
+          output: 'html',
+        }],
+      ],
     },
   })
 
